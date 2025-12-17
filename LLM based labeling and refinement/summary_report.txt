@@ -1,0 +1,9 @@
+PROMPT PERFORMANCE REPORT
+=========================================
+Total API Calls: 20
+Total API Failures: 1
+Prompt Logic Failures: 0
+Prompt Failure Rate: 0.00%
+Total Estimated Tokens Used: 726163
+Total Duration: 581.29s
+Deterministic run (temperature = 0)

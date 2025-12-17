@@ -1,0 +1,14 @@
+run_id,timestamp,model,temperature,status,duration_s,estimated_tokens,system_prompt_hash,final_output_summary
+--- SUMMARY (12 Total Runs) ---,2025-12-17 13:10:01,openai/gpt-oss-120b,0.0,Fail Rate: 8.33%,Total: 95.4800s,Total: 39407,fb894162410dff8b6ebb15df7675afaa1881778fa959dbd46c09d375961addb5,"API Fails: 1, Logic Fails: 0"
+a4e15ba9-93ec-4cfe-a69f-d5055a035a40,2025-12-15 18:16:58,openai/gpt-oss-120b,0.0,SUCCESS,6.6088,3635,fb894162410dff8b6ebb15df7675afaa1881778fa959dbd46c09d375961addb5,Valid JSON
+0c717b83-7089-4fc5-ad6f-9e8fe32858ce,2025-12-15 18:19:14,openai/gpt-oss-120b,0.0,SUCCESS,5.3396,3528,fb894162410dff8b6ebb15df7675afaa1881778fa959dbd46c09d375961addb5,Valid JSON
+633497eb-9635-4e63-af08-f9c86e8d78bd,2025-12-15 18:20:34,openai/gpt-oss-120b,0.0,SUCCESS,5.1320,3477,fb894162410dff8b6ebb15df7675afaa1881778fa959dbd46c09d375961addb5,Valid JSON
+4ea9730a-0212-4d89-9077-145abe8736c9,2025-12-16 22:05:33,openai/gpt-oss-120b,0.0,SUCCESS,5.7192,3694,fb894162410dff8b6ebb15df7675afaa1881778fa959dbd46c09d375961addb5,Valid JSON
+1b5381f5-ad58-4c3f-b400-297d8277fa7d,2025-12-16 22:06:08,openai/gpt-oss-120b,0.0,SUCCESS,12.0093,3367,fb894162410dff8b6ebb15df7675afaa1881778fa959dbd46c09d375961addb5,Valid JSON
+f5caaa1f-5e81-48e1-a903-472060f56a22,2025-12-17 11:05:52,openai/gpt-oss-120b,0.0,SUCCESS,6.0242,3691,fb894162410dff8b6ebb15df7675afaa1881778fa959dbd46c09d375961addb5,Valid JSON
+b5f8f64a-40d1-4eea-81e6-61da4b5c4407,2025-12-17 11:06:26,openai/gpt-oss-120b,0.0,SUCCESS,5.2067,3611,fb894162410dff8b6ebb15df7675afaa1881778fa959dbd46c09d375961addb5,Valid JSON
+9a9ca5ed-c7ad-424b-925e-b9a44b80eb04,2025-12-17 11:07:12,openai/gpt-oss-120b,0.0,SUCCESS,5.1691,3443,fb894162410dff8b6ebb15df7675afaa1881778fa959dbd46c09d375961addb5,Valid JSON
+0b564a74-4bd2-467f-95e2-7d6985fc57e3,2025-12-17 11:07:38,openai/gpt-oss-120b,0.0,SUCCESS,5.3821,3496,fb894162410dff8b6ebb15df7675afaa1881778fa959dbd46c09d375961addb5,Valid JSON
+398e1f31-2fce-4ac7-8e8f-6c3ecb7ea4fb,2025-12-17 11:08:02,openai/gpt-oss-120b,0.0,API_FAILURE (RateLimitError),0.7133,0,fb894162410dff8b6ebb15df7675afaa1881778fa959dbd46c09d375961addb5,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01jbcwp2gsfp7937xn9hssbbxj` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199629, Requested 1816. Please try again in 10m24.24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+c02d6cc5-4553-447e-9ff7-099a2d506a19,2025-12-17 13:08:42,openai/gpt-oss-120b,0.0,SUCCESS,32.0803,3583,fb894162410dff8b6ebb15df7675afaa1881778fa959dbd46c09d375961addb5,Valid JSON
+2914130c-1a30-4937-99c0-1be8f51eafe0,2025-12-17 13:09:55,openai/gpt-oss-120b,0.0,SUCCESS,6.0954,3882,fb894162410dff8b6ebb15df7675afaa1881778fa959dbd46c09d375961addb5,Valid JSON

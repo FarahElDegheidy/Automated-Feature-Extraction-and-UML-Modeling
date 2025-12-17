@@ -1,0 +1,671 @@
+run_id,timestamp,model,temperature,status,duration_s,estimated_tokens,system_prompt_hash,final_output_summary
+--- SUMMARY (10 Total Runs) ---,2025-12-17 10:59:27,openai/gpt-oss-120b,0.0,Fail Rate: 0.00%,Total: 96.7382s,Total: 42587,cf39b318c64bed5a424424874c6fdc8767032b0a95acf53a8d91f6b10766da7c,"API Fails: 0, Logic Fails: 0"
+100567a0-8bfb-4d4c-9b7f-f6c83f6d9708,2025-12-15 15:54:01,openai/gpt-oss-120b,0.0,SUCCESS,7.0112,3357,cf39b318c64bed5a424424874c6fdc8767032b0a95acf53a8d91f6b10766da7c,"Package Name: Health and Medical Consultations
+
+Actors:
+- Patient (Primary)
+- Healthcare Provider (Secondary)
+
+Use Case 1: Schedule Medical Consultation
+Goal in Context: Patient wants to arrange a future appointment with a healthcare provider for a medical consultation.
+Boundary box: Health and Medical Consultations System
+Primary Actor(s): Patient
+Secondary Actor(s): Healthcare Provider
+Preconditions: Patient is authenticated and has an active account; the system is operational.
+Main Flow:
+1. Patient selects the “Schedule Consultation” function.
+2. System displays a list of available healthcare providers and specialties.
+3. Patient chooses a provider and a preferred date/time slot.
+4. System checks the availability of the selected slot.
+5. System presents confirmation details and any required co‑payment.
+6. Patient confirms the appointment and provides payment information if required.
+7. System records the appointment, updates the provider’s schedule, and sends confirmation to both patient and provider.
+Alternative Flow(s):
+A1. No available slots for the selected provider:
+   1. System informs patient of unavailability.
+   2. Patient selects a different provider or an alternative time.
+A2. Payment failure:
+   1. System notifies patient of the payment error.
+   2. Patient retries payment or selects a different payment method.
+A3. Patient aborts scheduling before confirmation:
+   1. Patient cancels the process.
+   2. System returns to the main menu without creating an appointment.
+Relationships: None
+End Condition: Appointment is successfully booked and confirmation is sent to patient and provider.
+
+Use Case 2: Receive Medical Consultation
+Goal in Context: Patient wants to obtain a medical consultation at the scheduled time, either in‑person or via telehealth.
+Boundary box: Health and Medical Consultations System
+Primary Actor(s): Patient
+Secondary Actor(s): Healthcare Provider
+Preconditions: Patient has a confirmed appointment; patient is authenticated; scheduled time has arrived; the system is operational.
+Main Flow:
+1. Patient accesses the consultation session (e.g., clicks “Join Consultation” link or arrives at the clinic).
+2. System verifies patient identity and appointment status.
+3. System establishes a communication channel (video call, chat, or check‑in at clinic).
+4. Healthcare Provider joins the session.
+5. Consultation proceeds: provider gathers information, provides diagnosis or advice.
+6. Provider records consultation notes and any follow‑up actions.
+7. System sends a consultation summary to the patient and updates the medical record.
+Alternative Flow(s):
+B1. Patient attempts to join before the scheduled time:
+   1. System informs patient of the remaining wait time.
+   2. Patient may wait or request rescheduling.
+B2. Technical failure during a telehealth session:
+   1. System notifies both parties of the issue.
+   2. Patient and provider switch to an alternative channel (e.g., phone) or reschedule.
+B3. Provider cancels the appointment:
+   1. System notifies patient of the cancellation.
+   2. Patient may request a new appointment.
+Relationships: None
+End Condition: Consultation is completed, a summary is delivered, and the medical record is updated.
+
+Package-level Validation:
+- Cohesion: Both use cases address core patient interactions within the health and medical consultation domain (booking and receiving a consultation), providing strong cohesion.
+- Redundancy: No overlapping functionality; each use case represents a distinct user goal.
+- UML Compliance: Use case names follow the verb‑noun pattern; actors are correctly classified as primary or secondary; no inappropriate include/extend relationships are introduced.
+- Justification: The package contains exactly two realistic, non‑redundant use cases that together cover the primary lifecycle of a patient’s medical consultation."
+c7862113-ba4f-48eb-b125-f43a116f583b,2025-12-15 15:55:53,openai/gpt-oss-120b,0.0,SUCCESS,11.3452,5325,cf39b318c64bed5a424424874c6fdc8767032b0a95acf53a8d91f6b10766da7c,"Package Name: Health and Medical Consultations
+
+Actors:
+- Patient (Primary Actor)
+- Healthcare Provider (Secondary Actor)
+
+Use Case 1:
+Name: Schedule Medical Consultation
+Goal in Context: Patient wants to arrange a medical consultation with a suitable healthcare provider at a convenient time.
+Boundary box: Health and Medical Consultation System
+Primary Actor(s): Patient
+Secondary Actor(s): Healthcare Provider
+Preconditions:
+1. Patient is registered and authenticated in the system.
+2. Patient has a valid insurance or payment method on file.
+3. System has at least one available appointment slot for the requested consultation type.
+Main Flow:
+1. Patient logs into the system.
+2. Patient selects the “Schedule Consultation” function.
+3. System displays a list of healthcare providers and their specialties.
+4. Patient selects a provider and the desired consultation type.
+5. System shows available dates and times for the selected provider.
+6. Patient chooses a preferred date and time.
+7. System verifies slot availability and checks for conflicts.
+8. System records the appointment and generates a confirmation record.
+9. System sends a confirmation notification to the Patient and notifies the Healthcare Provider.
+10. Patient receives the confirmation and can view appointment details.
+Alternative Flow(s):
+A1 – No available slots for selected provider:
+   1. System informs Patient that no slots are available.
+   2. Patient may select a different provider or request notification when a slot opens.
+   3. End of alternative flow.
+A2 – Patient aborts scheduling before confirmation:
+   1. Patient cancels the process.
+   2. System discards any provisional reservation.
+   3. End of alternative flow.
+A3 – Payment/insurance verification fails:
+   1. System notifies Patient of verification failure.
+   2. Patient updates payment or insurance information.
+   3. Return to step 6 of the main flow.
+Relationships:
+Include: None
+Extend: None
+Generalization: None
+Associations: Patient (primary), Healthcare Provider (secondary – receives notification)
+End Condition: Appointment is successfully scheduled and confirmed, or the scheduling process is terminated without reservation.
+
+Use Case 2:
+Name: Attend Medical Consultation
+Goal in Context: Patient wants to participate in a scheduled medical consultation (in‑person or virtual) to receive medical advice or treatment.
+Boundary box: Health and Medical Consultation System
+Primary Actor(s): Patient
+Secondary Actor(s): Healthcare Provider
+Preconditions:
+1. Patient has a confirmed scheduled consultation.
+2. Current time is within the scheduled consultation window.
+3. Patient is authenticated for virtual sessions or present at the clinic for in‑person visits.
+4. System is operational.
+Main Flow:
+1. Patient receives a reminder of the upcoming consultation.
+2. At the scheduled time, Patient accesses the consultation (arrives at clinic or opens the telehealth session).
+3. System verifies Patient identity (login or check‑in).
+4. System connects Patient with the Healthcare Provider.
+5. Healthcare Provider conducts the consultation (asks questions, reviews records, provides advice/treatment).
+6. System records consultation notes and any prescribed actions.
+7. System provides Patient with a summary and follow‑up instructions.
+8. Patient acknowledges receipt of the summary.
+9. System updates the consultation status to “Completed”.
+Alternative Flow(s):
+B1 – Technical issue prevents joining a virtual session:
+   1. System notifies Healthcare Provider of the delay.
+   2. Patient attempts to reconnect.
+   3. If reconnection fails within a grace period, Healthcare Provider may reschedule or end the session.
+   4. End of alternative flow.
+B2 – Patient does not attend an in‑person appointment (no‑show):
+   1. System records the no‑show.
+   2. System notifies Healthcare Provider.
+   3. System may trigger a follow‑up to reschedule the consultation.
+   4. End of alternative flow.
+B3 – Consultation requires additional time:
+   1. Healthcare Provider requests an extension.
+   2. System updates the appointment end time.
+   3. Consultation continues.
+   4. End of alternative flow.
+Relationships:
+Include: None
+Extend: None
+Generalization: None
+Associations: Patient (primary), Healthcare Provider (secondary – participates in consultation)
+End Condition: Consultation is completed and documented, or the session is missed/rescheduled.
+
+Package-level Validation:
+- Cohesion: Both use cases address distinct stages of a medical consultation lifecycle (scheduling and attending), providing a cohesive functional scope.
+- Redundancy: No overlapping functionality; each use case covers a unique user goal.
+- UML Compliance: Use case names follow verb‑noun convention; actors are correctly classified as primary or secondary; all required fields are present; no inappropriate relationships are introduced.
+- Justification: The package captures the essential interactions a patient has with a health consultation system, delivering a minimal yet complete set of realistic user goals."
+b7a70608-9273-4916-a9d0-a6864e20b6a5,2025-12-15 15:56:54,openai/gpt-oss-120b,0.0,SUCCESS,9.8755,4574,cf39b318c64bed5a424424874c6fdc8767032b0a95acf53a8d91f6b10766da7c,"Package Name: Health and Medical Consultations
+
+Actors:
+Patient - Primary Actor
+Healthcare Provider - Secondary Actor
+Insurance Provider - Secondary Actor
+
+Use Case 1
+Name: Schedule Medical Consultation
+Goal in Context: Patient wants to arrange a medical consultation with a healthcare provider at a convenient time.
+Boundary box: Health Consultation System
+Primary Actor(s): Patient
+Secondary Actor(s): Healthcare Provider, Insurance Provider
+Preconditions: Patient is registered and authenticated in the system; Patient has an active health plan; System is operational.
+Main Flow:
+1. Patient selects the “Schedule Consultation” function.
+2. System presents a list of medical specialties.
+3. Patient selects a specialty and optionally a specific provider.
+4. System displays available time slots for the chosen provider.
+5. Patient chooses a preferred time slot.
+6. System verifies provider availability and insurance coverage.
+7. System creates the consultation appointment and records it.
+8. System sends a confirmation notification to Patient and to Healthcare Provider.
+Alternative Flow(s):
+2a. If no providers are available for the selected specialty, System suggests alternative specialties or later dates, then returns to step 2.
+5a. If the selected time slot becomes unavailable, System informs Patient and returns to step 4.
+6a. If insurance verification fails, System notifies Patient and offers a self‑pay option or cancellation, then returns to step 5 or ends.
+7a. If Provider declines the appointment, System notifies Patient and returns to step 4.
+Relationships: None
+End Condition: Appointment is successfully scheduled, confirmed, and recorded; Patient receives confirmation; Provider’s calendar is updated.
+
+Use Case 2
+Name: Attend Medical Consultation
+Goal in Context: Patient wants to receive medical advice and care through a scheduled consultation (virtual or in‑person) with a healthcare provider.
+Boundary box: Health Consultation System
+Primary Actor(s): Patient
+Secondary Actor(s): Healthcare Provider
+Preconditions: Patient has a confirmed consultation appointment; Patient is logged into the system for virtual visits or present at the clinic; Provider is available at the scheduled time.
+Main Flow:
+1. At the scheduled time, Patient initiates the consultation:
+   a. For virtual: Patient logs in and selects “Join Consultation”.
+   b. For in‑person: Patient checks in via system kiosk or reception.
+2. System validates the appointment and Patient identity.
+3. System establishes the communication channel:
+   a. For virtual: System connects Patient and Provider via video/audio.
+   b. For in‑person: System notifies Provider of Patient arrival.
+4. Provider conducts the consultation, discussing symptoms, providing diagnosis, and prescribing treatment if needed.
+5. Provider records consultation notes and any prescriptions in the system.
+6. System updates the consultation status to “Completed”.
+7. System generates an after‑visit summary and delivers it to Patient (e.g., email, portal).
+Alternative Flow(s):
+1a. If Patient does not join the virtual session within the grace period, System marks the appointment as “No Show”, notifies Provider, and ends the flow.
+2a. If appointment details are inconsistent, System prompts Patient to confirm or reschedule.
+4a. If Provider determines a referral is required, System creates a referral record and notifies Patient.
+5a. If Patient requests a prescription, Provider may send the prescription to a Pharmacy (external actor) – an extend scenario not modeled here.
+Relationships: None
+End Condition: Consultation is completed; records are stored; Patient receives after‑visit summary; System reflects completed status.
+
+Package-level Validation:
+Cohesion: Both use cases belong to the same domain, share the same primary actor (Patient) and system boundary, and represent sequential phases of a consultation lifecycle, providing high cohesion.
+Redundancy: No overlapping functionality; scheduling and attending are distinct user goals.
+UML compliance: Use case names follow verb‑noun pattern; actors are correctly identified as primary or secondary; relationships are correctly omitted where none exist; all required UML elements are present.
+Justification: The package contains two realistic, commonly implemented user goals for a health consultation platform, with clear boundaries and no unnecessary duplication."
+dd0167cf-3ef4-4a35-8fdd-1bd8f84493bb,2025-12-15 15:58:58,openai/gpt-oss-120b,0.0,SUCCESS,7.8610,3492,cf39b318c64bed5a424424874c6fdc8767032b0a95acf53a8d91f6b10766da7c,"Package Name: Health and Medical Consultations
+
+Actors:
+Patient – Primary Actor
+Healthcare Provider – Secondary Actor
+
+Use Case 1
+Name: Schedule Medical Consultation
+Goal in Context: Patient obtains a confirmed appointment for a medical consultation with a chosen healthcare provider.
+Boundary box: Health Consultation System
+Primary Actor(s): Patient
+Secondary Actor(s): Healthcare Provider
+Preconditions:
+- Patient is registered and authenticated.
+- Patient has a valid payment method or insurance coverage.
+- System has at least one available consultation slot.
+Main Flow:
+1. Patient logs into the system.
+2. Patient selects “Schedule Consultation”.
+3. System displays list of medical specialties and available providers.
+4. Patient selects a provider and a preferred date/time.
+5. System checks provider availability and verifies payment/insurance eligibility.
+6. System confirms the appointment and sends a confirmation notification to the patient.
+7. System records the appointment in the schedule.
+End Condition: Appointment is successfully scheduled and confirmed.
+Alternative Flow(s):
+A1 – No available slots for selected date/time:
+   1. System informs patient of unavailability.
+   2. Patient chooses an alternative date/time or provider.
+   3. Return to step 5.
+A2 – Payment or insurance verification fails:
+   1. System notifies patient of verification failure.
+   2. Patient updates payment method or provides alternative insurance information.
+   3. Return to step 5.
+Relationships: None
+
+Use Case 2
+Name: Attend Medical Consultation
+Goal in Context: Patient participates in a scheduled medical consultation to receive professional medical advice.
+Boundary box: Health Consultation System
+Primary Actor(s): Patient
+Secondary Actor(s): Healthcare Provider
+Preconditions:
+- Patient has a confirmed consultation appointment.
+- Current time is within the scheduled consultation window.
+- Patient is authenticated (for virtual) or present at the clinic.
+Main Flow:
+1. Patient accesses the consultation session (logs in and selects “Join Consultation” for virtual, or arrives at the clinic and checks in).
+2. System verifies appointment status and notifies the healthcare provider of patient readiness.
+3. Patient and healthcare provider connect (video call or in‑person meeting).
+4. Healthcare provider conducts the consultation, gathers information, and provides advice or a treatment plan.
+5. System records consultation details and any prescribed actions.
+6. System sends a post‑consultation summary to the patient.
+End Condition: Consultation is completed and documented.
+Alternative Flow(s):
+B1 – Patient does not join virtual session within the allowed time:
+   1. System notifies healthcare provider of patient no‑show.
+   2. System offers patient the option to reschedule.
+   3. End Condition: Appointment is marked as missed; patient may reschedule.
+B2 – Technical failure during virtual session:
+   1. System alerts both parties of connection loss.
+   2. Parties switch to a telephone call or agree to reschedule.
+   3. End Condition: Consultation completed via alternative channel or postponed.
+Relationships: None
+
+Package-level Validation
+Cohesion: Both use cases address core patient interactions with the health consultation system (scheduling and attending), sharing the same actors and boundary, thus highly cohesive.
+Redundancy: No overlapping functionality; each use case represents a distinct user goal.
+UML Compliance: Use case names follow verb‑noun pattern; actors are correctly classified as primary or secondary; no inappropriate relationships are defined; all required fields are present.
+Justification: The package provides a minimal yet complete representation of typical patient workflows for health and medical consultations."
+46512416-d07f-4a91-aade-25b46dd859d0,2025-12-15 16:00:33,openai/gpt-oss-120b,0.0,SUCCESS,11.0436,4932,cf39b318c64bed5a424424874c6fdc8767032b0a95acf53a8d91f6b10766da7c,"Package Name: Health and Medical Consultations
+
+Actors:
+Patient - Primary Actor
+Healthcare Provider - Secondary Actor
+
+Use Case 1:
+Use Case Name: Book medical consultation
+Goal in Context: The patient wants to schedule a medical consultation with a healthcare provider at a convenient time.
+Boundary box: Health Consultation System
+Primary Actor(s): Patient
+Secondary Actor(s): Healthcare Provider
+Preconditions: Patient is authenticated and has an active account; patient profile contains required personal and insurance information; system maintains a list of available providers and appointment slots.
+Main Flow:
+1. Patient selects the ""Book Consultation"" function.
+2. System displays a list of healthcare providers grouped by specialty.
+3. Patient chooses a provider and specialty.
+4. System shows the provider's available appointment slots.
+5. Patient selects a desired date and time.
+6. System verifies that the selected slot is still available.
+7. Patient confirms the booking details.
+8. System creates the appointment record, sends a confirmation to the patient, and notifies the healthcare provider.
+9. System updates the provider's schedule to reflect the new appointment.
+Alternative Flow(s):
+A1. Selected slot is no longer available.
+   1. System informs patient that the slot is unavailable.
+   2. System offers alternative available slots.
+   3. Patient selects an alternative slot or cancels the booking.
+A2. Patient cancels before confirmation.
+   1. Patient chooses to cancel at step 7.
+   2. System aborts the booking process and returns to the main menu.
+Relationships: None
+End Condition: An appointment is successfully scheduled and confirmed, or the booking process ends without creating an appointment.
+
+Use Case 2:
+Use Case Name: View consultation summary
+Goal in Context: The patient wants to review the summary, diagnosis, and recommendations from a completed medical consultation.
+Boundary box: Health Consultation System
+Primary Actor(s): Patient
+Secondary Actor(s): Healthcare Provider
+Preconditions: Patient is authenticated; at least one completed consultation with an available summary exists; patient has permission to access their own consultation records.
+Main Flow:
+1. Patient selects the ""View Consultation History"" option.
+2. System displays a list of past consultations with dates and provider names.
+3. Patient selects a specific consultation entry.
+4. System retrieves the consultation summary prepared by the healthcare provider.
+5. System presents the summary, including diagnosis, prescribed medication, follow‑up instructions, and any attached documents.
+6. Patient may acknowledge the summary, download attachments, or request clarification.
+Alternative Flow(s):
+B1. Summary not yet available.
+   1. System finds no summary for the selected consultation.
+   2. System informs patient that the summary is pending and provides an estimated availability date.
+   3. Patient may choose to wait or request a notification when the summary becomes available.
+B2. Unauthorized access attempt.
+   1. Patient attempts to view a consultation that does not belong to them.
+   2. System detects the unauthorized request and denies access, displaying an error message.
+Relationships: None
+End Condition: Patient successfully views the consultation summary, or the request is denied due to unavailability or lack of authorization.
+
+Package-level Validation:
+Cohesion: Both use cases belong to the health consultation domain, share the same primary actor (Patient) and system boundary, and address distinct stages of the consultation lifecycle (scheduling and post‑consultation review), providing strong cohesion.
+Redundancy: No functional overlap exists; one use case handles appointment creation, the other handles information retrieval after the appointment.
+UML compliance: Use case names follow verb‑noun format; actors are correctly classified as primary or secondary; no inappropriate include/extend relationships are used; all required UML fields are present.
+Justification: The package contains two minimal, non‑redundant, realistic patient‑driven goals that together cover essential interactions within health and medical consultations."
+a19d6072-2ea8-4751-8490-3d0dc546b974,2025-12-17 10:56:34,openai/gpt-oss-120b,0.0,SUCCESS,7.2097,3357,cf39b318c64bed5a424424874c6fdc8767032b0a95acf53a8d91f6b10766da7c,"Package Name: Health and Medical Consultations
+
+Actors:
+- Patient (Primary Actor)
+- Healthcare Provider (Secondary Actor)
+- Notification Service (Secondary Actor)
+
+Use Case 1
+Use Case Name: Schedule Medical Consultation
+Goal in Context: Patient wants to arrange a medical consultation with a healthcare provider at a convenient date and time.
+Boundary box: Health and Medical Consultations System
+Primary Actor(s): Patient
+Secondary Actor(s): Healthcare Provider, Notification Service
+Preconditions: Patient is authenticated and has an active account; system holds current provider availability data.
+Main Flow:
+1. Patient selects the “Schedule Consultation” option.
+2. System displays a list of available healthcare providers and their open time slots.
+3. Patient chooses a provider and a preferred time slot.
+4. System verifies the selected slot is still available.
+5. System records the appointment and generates a confirmation record.
+6. System sends a confirmation notification to the patient (and optionally to the provider).
+7. Patient receives the confirmation and can view the appointment details.
+Alternative Flow A1 – Selected slot becomes unavailable after selection:
+1. System notifies patient of the conflict.
+2. Patient selects an alternative slot or provider.
+3. Return to step 3 of the Main Flow.
+Alternative Flow A2 – Patient aborts scheduling before confirmation:
+1. Patient cancels the scheduling process.
+2. System discards any provisional reservation.
+3. Process ends without creating an appointment.
+Relationships: None (no include, extend, or generalization).
+End Condition: Appointment is successfully recorded and confirmation sent, or the scheduling process terminates without creating an appointment.
+
+Use Case 2
+Use Case Name: Attend Medical Consultation
+Goal in Context: Patient wants to participate in a scheduled medical consultation (in‑person or virtual) at the appointed time.
+Boundary box: Health and Medical Consultations System
+Primary Actor(s): Patient
+Secondary Actor(s): Healthcare Provider, Notification Service
+Preconditions: Patient has a scheduled consultation; current time is within the consultation window; patient is authenticated for virtual sessions.
+Main Flow:
+1. Patient receives a reminder notification of the upcoming consultation.
+2. At the scheduled time, patient selects “Join Consultation” (for virtual) or proceeds to the physical location (for in‑person).
+3. System verifies patient identity and confirms the consultation status.
+4. System establishes a virtual session (if applicable) and notifies the healthcare provider.
+5. Patient and healthcare provider conduct the consultation.
+6. System records the consultation outcome and updates the patient’s health record.
+7. System sends a post‑consultation summary to the patient.
+Alternative Flow B1 – Patient attempts to join before the scheduled time:
+1. System informs patient that the consultation is not yet available.
+2. Patient waits until the scheduled start time.
+Alternative Flow B2 – Technical failure prevents virtual session establishment:
+1. System notifies patient and provider of the failure.
+2. System offers to reschedule or switch to a phone call.
+3. Follow appropriate rescheduling procedure (outside this use case’s scope).
+Alternative Flow B3 – Patient does not attend the consultation:
+1. System records a no‑show.
+2. System notifies patient of the missed appointment and presents rescheduling options.
+Relationships: None (independent of “Schedule Medical Consultation”).
+End Condition: Consultation is completed and outcome recorded, or a no‑show is recorded and appropriate follow‑up initiated.
+
+Package‑Level Validation Results:
+- Cohesion: Both use cases address core patient interactions with the consultation system (scheduling and attending), sharing the same primary actor and system boundary, resulting in high cohesion.
+- Redundancy: No functional overlap; scheduling and attending represent distinct phases of the consultation lifecycle.
+- UML Compliance: All elements (actors, use case names, boundary box, relationships, flows) conform to UML 2.x conventions; no improper use of include/extend/generalization.
+- Justification: The package accurately models realistic, commonly implemented patient‑centric functions of a health and medical consultation platform, satisfying the requirement for two non‑redundant, well‑defined use cases."
+586ec2cb-ef7b-4021-bf40-e6d2145fe2d2,2025-12-17 10:57:02,openai/gpt-oss-120b,0.0,SUCCESS,15.4736,6417,cf39b318c64bed5a424424874c6fdc8767032b0a95acf53a8d91f6b10766da7c,"Package Name: Health and Medical Consultations
+
+Actors:
+Patient (Primary Actor)
+Healthcare Provider (Secondary Actor)
+
+Use Case 1:
+Name: Schedule Medical Consultation
+Goal in Context: Patient wants to arrange a medical consultation with a suitable healthcare provider at a convenient time.
+Boundary box: Health and Medical Consultations System
+Primary Actor(s): Patient
+Secondary Actor(s): Healthcare Provider
+Preconditions: Patient is authenticated and has an active account; system contains up‑to‑date provider availability and time slots.
+Main Flow:
+1. Patient selects the option to schedule a consultation.
+2. System displays a list of available healthcare providers and their specialties.
+3. Patient selects a provider and the desired specialty.
+4. System shows the provider’s available time slots.
+5. Patient selects a preferred time slot.
+6. System creates the consultation appointment and records it.
+7. System sends confirmation notifications to the patient and the healthcare provider.
+End Condition: A consultation appointment is successfully scheduled and recorded.
+
+Alternative Flow(s):
+A1. No available time slots for the selected provider.
+   1. System informs patient that no slots are available.
+   2. Patient may choose a different provider or date and returns to step 2.
+A2. Patient cancels the scheduling process before confirmation.
+   1. Patient selects cancel.
+   2. System aborts the scheduling and returns to the main menu.
+
+Relationships: None
+
+Use Case 2:
+Name: Attend Medical Consultation
+Goal in Context: Patient wants to join a scheduled medical consultation at the appointed time, either virtually or in person.
+Boundary box: Health and Medical Consultations System
+Primary Actor(s): Patient
+Secondary Actor(s): Healthcare Provider
+Preconditions: Patient has a scheduled consultation; current time is within the allowed join window; patient is authenticated.
+Main Flow:
+1. Patient logs into the system and selects “My Consultations”.
+2. System displays a list of upcoming consultations.
+3. Patient selects the scheduled consultation to attend.
+4. System verifies that the current time is within the allowed join window.
+5. System provides the access method (e.g., video call link or check‑in instructions).
+6. Patient joins the consultation using the provided method.
+7. System notifies the healthcare provider that the patient has joined.
+End Condition: Patient successfully joins the consultation.
+
+Alternative Flow(s):
+B1. Patient attempts to join before the allowed join window.
+   1. System informs patient that the consultation cannot be joined yet and shows remaining wait time.
+   2. Patient waits and retries later.
+B2. Patient encounters a technical issue joining the consultation.
+   1. System offers an alternative access method (e.g., phone call number) or suggests contacting support.
+   2. Patient follows the alternative method or contacts support.
+
+Relationships: None
+
+Package-level Validation:
+Cohesion: Both use cases address core patient interactions within the consultation lifecycle, sharing the same primary actor and system, thus forming a cohesive package.
+Redundancy: The use cases cover distinct phases (scheduling vs attending) with no functional overlap.
+UML Compliance: Use case names follow verb‑noun format; actors are correctly classified as primary or secondary; boundary box is defined; all required fields are present; no inappropriate relationships are introduced.
+Justification: The package “Health and Medical Consultations” logically groups the essential patient‑driven processes for arranging and participating in medical consultations, satisfying UML package modeling principles."
+041f8890-4326-47e9-b475-44fdf446568b,2025-12-17 10:58:09,openai/gpt-oss-120b,0.0,SUCCESS,8.6175,3522,cf39b318c64bed5a424424874c6fdc8767032b0a95acf53a8d91f6b10766da7c,"Package Name: Health and Medical Consultations
+
+Actors:
+- Patient (Primary)
+- Healthcare Provider (Secondary)
+
+Use Case 1:
+Use Case Name: Schedule Medical Consultation
+Goal in Context: Enable a patient to book a medical consultation with a healthcare provider at a convenient time.
+Boundary box: Health and Medical Consultation System
+Primary Actor(s): Patient
+Secondary Actor(s): Healthcare Provider
+Preconditions: Patient is authenticated and has an active account; system maintains current provider schedules.
+Main Flow:
+1. Patient selects the option to schedule a medical consultation.
+2. System displays a list of available healthcare providers and their open time slots.
+3. Patient selects a provider and a preferred time slot.
+4. System verifies that the selected slot is still available.
+5. System creates the appointment and records it in the schedule.
+6. System sends a confirmation notification to the patient.
+7. System notifies the selected healthcare provider of the new appointment.
+Alternative Flow(s):
+A1. No available time slots for the chosen provider.
+   1. System informs patient that no slots are available.
+   2. Patient may select a different provider or request a later date.
+A2. Selected time slot becomes unavailable after selection.
+   1. System notifies patient of the conflict.
+   2. Patient chooses an alternative slot or provider.
+Relationships: None
+End Condition: Appointment is successfully created and confirmed, or the scheduling process is terminated by the patient.
+
+Use Case 2:
+Use Case Name: View Consultation Summary
+Goal in Context: Allow a patient to review the summary notes of a completed medical consultation.
+Boundary box: Health and Medical Consultation System
+Primary Actor(s): Patient
+Secondary Actor(s): Healthcare Provider
+Preconditions: Patient is authenticated; the consultation has been completed and the provider has entered a summary.
+Main Flow:
+1. Patient selects the option to view consultation summaries.
+2. System displays a list of the patient’s past consultations.
+3. Patient selects a specific consultation from the list.
+4. System retrieves the summary notes entered by the healthcare provider.
+5. System presents the summary to the patient.
+6. Patient may download or print the summary.
+Alternative Flow(s):
+B1. Summary not yet available for the selected consultation.
+   1. System informs patient that the summary is pending.
+   2. System offers to notify the patient when the summary becomes available.
+B2. Patient attempts to access a consultation that does not belong to them.
+   1. System denies access and displays an authorization error.
+Relationships: None
+End Condition: Patient successfully views (or is informed of the unavailability of) the consultation summary.
+
+Package-level Validation:
+- Cohesion: Both use cases belong to the health and medical consultation domain, share the same primary actor and system, providing a coherent set of patient‑centered functionalities.
+- Redundancy: No overlapping functionality; scheduling and reviewing are distinct goals.
+- UML Compliance: Use case names follow verb‑noun format; actors are correctly classified as primary or secondary; all required fields are present; no inappropriate relationships are defined.
+- Justification: The package captures essential patient interactions with the consultation system—booking appointments and accessing post‑consultation information—without unnecessary duplication."
+d1144abc-dc5d-41bf-b057-ec241dc642c9,2025-12-17 10:58:37,openai/gpt-oss-120b,0.0,SUCCESS,8.9370,4003,cf39b318c64bed5a424424874c6fdc8767032b0a95acf53a8d91f6b10766da7c,"Package Name: Health and Medical Consultations
+
+Actors:
+Patient – Primary Actor
+Healthcare Provider – Secondary Actor
+
+Use Case 1
+Use Case Name: Schedule medical consultation
+Goal in Context: Patient obtains a confirmed appointment with a healthcare provider at a desired date and time.
+Boundary box: Health and Medical Consultation System
+Primary Actor(s): Patient
+Secondary Actor(s): Healthcare Provider
+Preconditions: Patient is authenticated and has an active account; system maintains current provider schedules.
+Main Flow:
+1. Patient selects the option to schedule a consultation.
+2. System displays list of specialties and available providers.
+3. Patient chooses a specialty and a preferred provider.
+4. System shows available dates and time slots for the selected provider.
+5. Patient selects a suitable date and time slot.
+6. System verifies provider availability and reserves the slot.
+7. System creates the appointment, sends confirmation to Patient, and notifies the Healthcare Provider.
+8. Patient receives confirmation details.
+Alternative Flow 1 – Provider unavailable for selected slot:
+3a. System informs Patient that the chosen slot is no longer available.
+3b. System offers alternative slots.
+3c. Patient selects an alternative slot and returns to step 5.
+Alternative Flow 2 – Patient aborts scheduling:
+2a. Patient cancels the process before confirmation.
+2b. System discards any temporary reservation and returns to the main menu.
+Relationships: None (no include, extend, or generalization).
+End Condition: Appointment is recorded in the system and confirmation is delivered to both Patient and Healthcare Provider.
+
+Use Case 2
+Use Case Name: Join medical consultation
+Goal in Context: Patient participates in a scheduled medical consultation via the system at the appointed time.
+Boundary box: Health and Medical Consultation System
+Primary Actor(s): Patient
+Secondary Actor(s): Healthcare Provider
+Preconditions: Patient has a confirmed consultation scheduled for the current time; Patient is authenticated; system has an active video session ready.
+Main Flow:
+1. Patient accesses the system at the scheduled consultation time.
+2. Patient selects the option to join the consultation.
+3. System verifies the appointment status and that the current time is within the allowed window.
+4. System establishes a secure video conferencing session.
+5. System notifies the Healthcare Provider of the patient’s entry.
+6. Patient and Healthcare Provider join the video session.
+7. Consultation proceeds as a real‑time interaction.
+8. After the consultation, system ends the video session and records a session summary.
+Alternative Flow 1 – Attempt to join before scheduled time:
+3a. System detects that the appointment start time has not been reached.
+3b. System informs Patient that joining is not yet allowed and displays the scheduled start time.
+Alternative Flow 2 – Video session establishment failure:
+4a. System fails to create the video session.
+4b. System presents an error message and offers to retry or contact support.
+Relationships: None (no include, extend, or generalization).
+End Condition: Consultation is completed, the session is closed, and a summary is stored.
+
+Package-level Validation Results:
+Cohesion: Both use cases address distinct stages of the consultation lifecycle (booking and participation) within the Health and Medical Consultations domain and share the same primary actor and system, providing a coherent functional set. Redundancy: No overlapping functionality; each use case fulfills a separate user goal. UML compliance: Use case names follow verb‑noun format; actors, boundary, preconditions, flows, and relationships are expressed using correct UML terminology. Justification: The package delivers a minimal, realistic, and non‑redundant set of user‑centered functionalities for health consultation services."
+5cc40f72-97ec-431d-a140-879716881da9,2025-12-17 10:59:18,openai/gpt-oss-120b,0.0,SUCCESS,9.3639,3608,cf39b318c64bed5a424424874c6fdc8767032b0a95acf53a8d91f6b10766da7c,"Package Name: Health and Medical Consultations
+
+Actors:
+- Patient (Primary)
+- Healthcare Provider (Secondary)
+
+Use Case 1:
+Use Case Name: Schedule Medical Consultation
+Goal in Context: Patient obtains a confirmed appointment with a healthcare provider at a convenient time.
+Boundary box: Health Consultation System
+Primary Actor(s): Patient
+Secondary Actor(s): Healthcare Provider
+Preconditions: Patient is registered and authenticated; Patient has access to the system.
+Main Flow:
+1. Patient logs into the Health Consultation System.
+2. Patient selects the “Schedule Medical Consultation” function.
+3. System displays a list of available healthcare providers and their available time slots.
+4. Patient selects a preferred provider and a suitable time slot.
+5. System requests provider’s calendar to verify availability (interaction with Healthcare Provider).
+6. System confirms the appointment, records it, and sends confirmation notifications to Patient and Healthcare Provider.
+7. Patient receives confirmation and can view the scheduled appointment in personal schedule.
+Alternative Flow 1 – Selected time slot becomes unavailable:
+1. After step 4, system detects that the chosen slot is no longer available.
+2. System informs Patient and presents alternative available slots.
+3. Patient selects an alternative slot and proceeds to step 5.
+Alternative Flow 2 – Patient cancels scheduling:
+1. At any point before step 6, Patient may cancel the scheduling process.
+2. System aborts the operation and returns to the main menu without creating an appointment.
+Relationships: None
+End Condition: A medical consultation appointment is recorded and confirmed, or the scheduling process is terminated without creating an appointment.
+
+Use Case 2:
+Use Case Name: Attend Medical Consultation
+Goal in Context: Patient participates in a scheduled medical consultation with a healthcare provider.
+Boundary box: Health Consultation System
+Primary Actor(s): Patient
+Secondary Actor(s): Healthcare Provider
+Preconditions: Patient is authenticated; a medical consultation appointment exists and is scheduled for the current time window; Patient has required device and connectivity.
+Main Flow:
+1. Patient logs into the Health Consultation System.
+2. Patient selects the “Attend Medical Consultation” option.
+3. System verifies the scheduled appointment and displays the consultation join link and details.
+4. Patient clicks the join link to initiate the video session.
+5. System establishes a secure connection between Patient and Healthcare Provider.
+6. Consultation proceeds; both parties exchange information.
+7. After the consultation, System records the session summary and updates the appointment status to “Completed”.
+8. Patient receives a post‑consultation summary and any follow‑up instructions.
+Alternative Flow 1 – Patient attempts to join before scheduled start time:
+1. System detects that the appointment start time has not been reached.
+2. System displays a waiting screen with the scheduled start time and a “Notify me when ready” option.
+3. Patient may wait or receive a notification when the provider joins.
+Alternative Flow 2 – Connection failure:
+1. If the video connection cannot be established, System notifies Patient of the failure.
+2. System offers options to retry, reschedule, or contact support.
+Relationships: None
+End Condition: Consultation is completed and recorded, or the session is terminated without completion.
+
+Package-level Validation Results:
+- Cohesion: Both use cases address the core patient workflow within health and medical consultations (appointment lifecycle), demonstrating high cohesion.
+- Redundancy: No overlapping functionality; scheduling and attendance are distinct phases.
+- UML Compliance: Actors, use case names, and relationships adhere to UML 2.x conventions; no improper include/extend usage; primary and secondary actors correctly identified.
+- Justification: The package provides a minimal yet complete representation of the primary patient goals in health and medical consultations, ensuring logical completeness and non‑redundancy."

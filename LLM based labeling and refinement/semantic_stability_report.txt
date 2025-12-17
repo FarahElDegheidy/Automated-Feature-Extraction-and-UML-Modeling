@@ -1,0 +1,8 @@
+SEMANTIC STABILITY REPORT
+=========================================
+Embedding Model: sentence-transformers/all-MiniLM-L6-v2
+Number of runs: 2
+Mean cosine similarity: 0.8462
+Std deviation: 0.0000
+Min similarity: 0.8462
+Max similarity: 0.8462

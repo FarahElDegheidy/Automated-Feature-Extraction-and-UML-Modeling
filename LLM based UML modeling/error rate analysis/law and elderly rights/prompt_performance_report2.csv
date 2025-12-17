@@ -1,0 +1,1028 @@
+run_id,timestamp,model,temperature,status,duration_s,estimated_tokens,system_prompt_hash,final_output_summary
+--- SUMMARY (10 Total Runs) ---,2025-12-17 22:33:53,openai/gpt-oss-120b,0.0,Fail Rate: 20.00%,Total: 172.6224s,Total: 79789,4c742c106be675f865bfc980458e3c24946c2266f65bd4e2156481ee5448ade7,"API Fails: 1, Logic Fails: 1"
+7e533184-0284-47ab-84dd-709ac882b6b7,2025-12-15 22:24:06,openai/gpt-oss-120b,0.0,SUCCESS,19.7668,9133,4c742c106be675f865bfc980458e3c24946c2266f65bd4e2156481ee5448ade7,"{
+  ""package_name"": ""Law and Elderly Rights"",
+  ""system_boundary"": ""Elder Rights Management System"",
+  ""actors"": [
+    {
+      ""name"": ""Elderly Person"",
+      ""type"": ""primary"",
+      ""description"": ""An older individual seeking legal assistance or reporting abuse""
+    },
+    {
+      ""name"": ""Legal Advisor"",
+      ""type"": ""secondary"",
+      ""description"": ""Qualified legal professional who provides advice and consultation to elderly persons""
+    },
+    {
+      ""name"": ""Social Services Agency"",
+      ""type"": ""secondary"",
+      ""description"": ""Government or non‑profit agency responsible for welfare and protection of vulnerable individuals""
+    },
+    {
+      ""name"": ""Law Enforcement"",
+      ""type"": ""secondary"",
+      ""description"": ""Police or law‑enforcement body tasked with investigating criminal matters, including elder abuse""
+    },
+    {
+      ""name"": ""Emergency Services"",
+      ""type"": ""secondary"",
+      ""description"": ""Emergency response organization (e.g., 911, ambulance, fire department) contacted when immediate danger is reported""
+    }
+  ],
+  ""use_cases"": [
+    {
+      ""name"": ""Request Legal Consultation"",
+      ""id"": ""UC-01"",
+      ""description"": ""Elderly Person requests a professional legal consultation for advice on rights, estate planning, or other legal matters"",
+      ""primary_actor"": ""Elderly Person"",
+      ""secondary_actors"": [
+        ""Legal Advisor""
+      ],
+      ""preconditions"": [
+        ""Elderly Person has a registered account"",
+        ""Elderly Person has access to the system"",
+        ""Elder Rights Management System is operational""
+      ],
+      ""trigger"": ""Elderly Person selects the \""Request Legal Consultation\"" option"",
+      ""main_flow"": [
+        ""1. Elderly Person logs into the system"",
+        ""2. Elderly Person selects the \""Request Legal Consultation\"" option"",
+        ""3. System displays a consultation request form"",
+        ""4. Elderly Person completes the form with topic, preferred date/time, and contact details, then submits"",
+        ""5. System validates the input and confirms receipt of the request"",
+        ""6. System forwards the request to a Legal Advisor"",
+        ""7. Legal Advisor reviews the request and schedules a consultation"",
+        ""8. System notifies the Elderly Person of the scheduled consultation details"",
+        ""9. Elderly Person attends the consultation as scheduled (outside system scope)""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""Elderly Person not logged in"",
+          ""flow"": [
+            ""System prompts Elderly Person to log in"",
+            ""Elderly Person logs in"",
+            ""System returns to step 2 of the main flow""
+          ]
+        },
+        {
+          ""condition"": ""Required fields missing in the consultation request form"",
+          ""flow"": [
+            ""System prompts Elderly Person to provide the missing information"",
+            ""Elderly Person completes the required fields"",
+            ""System returns to step 5 of the main flow""
+          ]
+        },
+        {
+          ""condition"": ""No legal advisors are currently available"",
+          ""flow"": [
+            ""System informs Elderly Person that no advisors are available"",
+            ""System offers to schedule the consultation for a later time or to notify when an advisor becomes available"",
+            ""Elderly Person may accept the later scheduling or cancel the request""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Elderly Person"",
+          ""Legal Advisor""
+        ]
+      },
+      ""postconditions"": [
+        ""Legal consultation request is recorded in the system"",
+        ""Legal Advisor is assigned and a consultation is scheduled"",
+        ""Elderly Person receives a notification with consultation details"",
+        ""System updates the advisor’s schedule and logs the transaction""
+      ]
+    },
+    {
+      ""name"": ""Report Elder Abuse"",
+      ""id"": ""UC-02"",
+      ""description"": ""Elderly Person (or a concerned party) reports suspected elder abuse to trigger protective action by authorities"",
+      ""primary_actor"": ""Elderly Person"",
+      ""secondary_actors"": [
+        ""Social Services Agency"",
+        ""Law Enforcement"",
+        ""Emergency Services""
+      ],
+      ""preconditions"": [
+        ""Elderly Person has access to the system (login optional for anonymous reporting)"",
+        ""Elder Rights Management System is operational""
+      ],
+      ""trigger"": ""Elderly Person accesses the \""Report Elder Abuse\"" function"",
+      ""main_flow"": [
+        ""1. Elderly Person accesses the \""Report Elder Abuse\"" function"",
+        ""2. System presents a reporting form with categories and detail fields"",
+        ""3. Elderly Person selects the type of abuse, provides incident description, date, location, and any supporting evidence"",
+        ""4. Elderly Person submits the report"",
+        ""5. System validates the report and acknowledges receipt"",
+        ""6. System forwards the report to the appropriate authority (Social Services Agency and/or Law Enforcement)"",
+        ""7. System sends a confirmation to the Elderly Person with a reference number"",
+        ""8. Authority initiates investigation based on the report (outside system scope)""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""Elderly Person chooses anonymous reporting"",
+          ""flow"": [
+            ""System allows submission without requiring login"",
+            ""System proceeds with steps 2‑7 without linking the report to a user account""
+          ]
+        },
+        {
+          ""condition"": ""Required fields incomplete"",
+          ""flow"": [
+            ""System prompts Elderly Person to complete the missing fields"",
+            ""Elderly Person provides the required information"",
+            ""System returns to step 4 of the main flow""
+          ]
+        },
+        {
+          ""condition"": ""Report indicates immediate danger"",
+          ""flow"": [
+            ""System escalates by contacting Emergency Services directly"",
+            ""System records the escalation and notifies the relevant authorities"",
+            ""System provides a reference number to the Elderly Person (if not anonymous)""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Elderly Person"",
+          ""Social Services Agency"",
+          ""Law Enforcement"",
+          ""Emergency Services""
+        ]
+      },
+      ""postconditions"": [
+        ""Report is recorded with a unique reference number"",
+        ""Social Services Agency and/or Law Enforcement are notified of the report"",
+        ""If immediate danger was indicated, Emergency Services have been contacted"",
+        ""Elderly Person receives acknowledgment (including reference number when not anonymous)""
+      ]
+    }
+  ],
+  ""package_validation"": {
+    ""cohesion_check"": ""pass"",
+    ""redundancy_check"": ""pass"",
+    ""uml_compliance"": ""pass"",
+    ""justification"": ""All actors are explicitly associated with the relevant use cases; preconditions, triggers, main flows, alternative flows, and postconditions are consistent and conform to UML 2.5.1 and Cockburn methodology. Alternative scenarios are expressed as extend‑style alternative flows without introducing new use cases, preserving the original package intent while correcting logical inconsistencies (e.g., login requirement vs. precondition, out‑of‑scope steps moved to postconditions). No redundant functionality is present, and the package remains cohesive around elderly legal support and protection.""
+  }
+}"
+3bb0f22b-66ee-4a67-8d49-695051720dcd,2025-12-16 22:37:37,openai/gpt-oss-120b,0.0,SUCCESS,19.9115,9978,4c742c106be675f865bfc980458e3c24946c2266f65bd4e2156481ee5448ade7,"{
+  ""package_name"": ""Law and Elderly Rights"",
+  ""system_boundary"": ""Elder Rights Management System"",
+  ""actors"": [
+    {
+      ""name"": ""Elderly Person"",
+      ""type"": ""primary"",
+      ""description"": ""Elderly individual seeking legal assistance or reporting abuse""
+    },
+    {
+      ""name"": ""Legal Advisor"",
+      ""type"": ""secondary"",
+      ""description"": ""Qualified legal professional who provides consultations to elderly persons""
+    },
+    {
+      ""name"": ""Social Services Agency"",
+      ""type"": ""secondary"",
+      ""description"": ""Public or private agency responsible for welfare, support, and protection services for elderly individuals""
+    },
+    {
+      ""name"": ""Law Enforcement"",
+      ""type"": ""secondary"",
+      ""description"": ""Police or law‑enforcement body that investigates criminal aspects of elder abuse""
+    },
+    {
+      ""name"": ""Emergency Services"",
+      ""type"": ""secondary"",
+      ""description"": ""Emergency response organization (e.g., 911, ambulance) that provides immediate assistance in life‑threatening situations""
+    }
+  ],
+  ""use_cases"": [
+    {
+      ""name"": ""Request Legal Consultation"",
+      ""id"": ""UC-01"",
+      ""description"": ""The elderly person requests a professional legal consultation to obtain advice on rights, estate planning, or other legal matters."",
+      ""primary_actor"": ""Elderly Person"",
+      ""secondary_actors"": [
+        ""Legal Advisor""
+      ],
+      ""preconditions"": [
+        ""Elderly Person has a registered account"",
+        ""Elderly Person is authenticated (logged in)"",
+        ""At least one Legal Advisor is available"",
+        ""Elder Rights Management System is operational""
+      ],
+      ""trigger"": ""Elderly Person selects the 'Request Legal Consultation' function"",
+      ""main_flow"": [
+        ""1. Elderly Person selects the \""Request Legal Consultation\"" option."",
+        ""2. System displays a consultation request form."",
+        ""3. Elderly Person completes the form with consultation topic, preferred date/time, and contact details, then submits."",
+        ""4. System validates the submitted information."",
+        ""5. System confirms receipt of the request to the Elderly Person."",
+        ""6. System assigns the request to an available Legal Advisor."",
+        ""7. Legal Advisor reviews the request and proposes a consultation appointment."",
+        ""8. System records the scheduled consultation, updates the Legal Advisor’s calendar, and notifies the Elderly Person of the appointment details.""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""Elderly Person is not logged in"",
+          ""flow"": [
+            ""System prompts Elderly Person to log in."",
+            ""After successful authentication, the flow returns to main flow step 1.""
+          ]
+        },
+        {
+          ""condition"": ""Required fields are missing or invalid"",
+          ""flow"": [
+            ""System prompts Elderly Person to provide the missing or correct information."",
+            ""Elderly Person updates the form and resubmits, returning to main flow step 4.""
+          ]
+        },
+        {
+          ""condition"": ""No Legal Advisors are currently available"",
+          ""flow"": [
+            ""System informs Elderly Person of the unavailability."",
+            ""System offers to schedule the consultation for a later date or to notify the Elderly Person when an advisor becomes available."",
+            ""Elderly Person may accept the later scheduling or cancel the request.""
+          ]
+        },
+        {
+          ""condition"": ""Elderly Person cancels the request before submission"",
+          ""flow"": [
+            ""Elderly Person selects cancel."",
+            ""System discards any entered data and returns to the main menu.""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Elderly Person"",
+          ""Legal Advisor""
+        ]
+      },
+      ""postconditions"": [
+        ""Consultation request is recorded in the system."",
+        ""A consultation appointment is scheduled and confirmed."",
+        ""Legal Advisor’s schedule is updated."",
+        ""Notification of appointment details is sent to the Elderly Person.""
+      ]
+    },
+    {
+      ""name"": ""Report Elder Abuse"",
+      ""id"": ""UC-02"",
+      ""description"": ""The elderly person (or a concerned party) reports suspected elder abuse to initiate protective action by the appropriate authorities."",
+      ""primary_actor"": ""Elderly Person"",
+      ""secondary_actors"": [
+        ""Social Services Agency"",
+        ""Law Enforcement"",
+        ""Emergency Services""
+      ],
+      ""preconditions"": [
+        ""Elderly Person has access to the system (login optional for anonymous reporting)"",
+        ""Elder Rights Management System is operational""
+      ],
+      ""trigger"": ""Elderly Person selects the 'Report Elder Abuse' function"",
+      ""main_flow"": [
+        ""1. Elderly Person selects the \""Report Elder Abuse\"" function."",
+        ""2. System presents a reporting form with abuse categories and detail fields."",
+        ""3. Elderly Person selects the type of abuse, provides incident description, date, location, and uploads any supporting evidence."",
+        ""4. Elderly Person submits the report."",
+        ""5. System validates the report data."",
+        ""6. System acknowledges receipt and generates a unique reference number."",
+        ""7. System forwards the report to the appropriate authority (Social Services Agency and/or Law Enforcement) based on the selected abuse type."",
+        ""8. System sends a confirmation message containing the reference number to the Elderly Person (or displays it if anonymous).""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""Elderly Person chooses anonymous reporting"",
+          ""flow"": [
+            ""System allows submission without requiring login."",
+            ""Reference number is displayed on-screen without linking to a user account.""
+          ]
+        },
+        {
+          ""condition"": ""Required fields are incomplete or invalid"",
+          ""flow"": [
+            ""System prompts Elderly Person to complete the missing fields."",
+            ""Elderly Person updates the form and resubmits, returning to main flow step 4.""
+          ]
+        },
+        {
+          ""condition"": ""Report indicates immediate danger to the elder"",
+          ""flow"": [
+            ""System automatically contacts Emergency Services (e.g., calls 911) and forwards the report details."",
+            ""System also notifies the appropriate authorities."",
+            ""Elderly Person is informed that emergency services have been alerted.""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Elderly Person"",
+          ""Social Services Agency"",
+          ""Law Enforcement"",
+          ""Emergency Services""
+        ]
+      },
+      ""postconditions"": [
+        ""Report is stored in the system with a reference number."",
+        ""Report is forwarded to the relevant authority(ies)."",
+        ""Acknowledgment with reference number is provided to the reporter."",
+        ""If immediate danger was indicated, Emergency Services have been contacted.""
+      ]
+    }
+  ],
+  ""package_validation"": {
+    ""cohesion_check"": ""pass"",
+    ""redundancy_check"": ""pass"",
+    ""uml_compliance"": ""pass"",
+    ""justification"": ""Both use cases share the primary actor and system boundary, address distinct but related goals of legal assistance and protection, and now include explicit triggers, preconditions, postconditions, and actor associations. Alternative flows are expressed as internal extensions, and all steps respect the system boundary. The model conforms to UML 2.5.1 and Cockburn methodology.""
+  }
+}"
+74cddc92-5c76-4df0-bd0b-7d1412c18b84,2025-12-16 22:38:26,openai/gpt-oss-120b,0.0,SUCCESS,8.2531,4697,4c742c106be675f865bfc980458e3c24946c2266f65bd4e2156481ee5448ade7,"{
+  ""package_name"": ""Law and Elderly Rights"",
+  ""system_boundary"": ""Law and Elderly Rights Management System"",
+  ""actors"": [
+    {
+      ""name"": ""Elderly Person"",
+      ""type"": ""primary"",
+      ""description"": ""The senior individual seeking legal advice or reporting abuse""
+    },
+    {
+      ""name"": ""Legal Advisor"",
+      ""type"": ""secondary"",
+      ""description"": ""Qualified professional who provides legal consultation to the elderly person""
+    },
+    {
+      ""name"": ""Social Services Agency"",
+      ""type"": ""secondary"",
+      ""description"": ""Public agency responsible for welfare and protection of vulnerable adults""
+    },
+    {
+      ""name"": ""Law Enforcement"",
+      ""type"": ""secondary"",
+      ""description"": ""Police or other law‑enforcement body that investigates alleged elder abuse""
+    }
+  ],
+  ""use_cases"": [
+    {
+      ""name"": ""Request Legal Consultation"",
+      ""id"": ""UC-01"",
+      ""description"": ""Elderly Person requests a professional legal consultation for advice on rights, estate planning, or other legal matters."",
+      ""primary_actor"": ""Elderly Person"",
+      ""secondary_actors"": [
+        ""Legal Advisor""
+      ],
+      ""preconditions"": [
+        ""Elderly Person has a registered account"",
+        ""Elderly Person is logged into the system"",
+        ""At least one Legal Advisor is available"",
+        ""Law and Elderly Rights Management System is operational""
+      ],
+      ""trigger"": ""Elderly Person selects the \""Request Legal Consultation\"" option"",
+      ""main_flow"": [
+        ""1. System displays a consultation request form."",
+        ""2. Elderly Person completes the form with topic, preferred date/time, and contact details, then submits."",
+        ""3. System validates the input; if any required field is missing, the flow diverts to Alternative Flow A2."",
+        ""4. System confirms receipt of the request."",
+        ""5. System forwards the request to a Legal Advisor."",
+        ""6. Legal Advisor reviews the request and schedules a consultation."",
+        ""7. System records the scheduled consultation and notifies the Elderly Person of the details.""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""A1 – Elderly Person is not logged in"",
+          ""flow"": [
+            ""System prompts Elderly Person to log in."",
+            ""After successful login, return to Main Flow step 1.""
+          ]
+        },
+        {
+          ""condition"": ""A2 – Required fields are missing or invalid"",
+          ""flow"": [
+            ""System highlights missing/invalid fields and prompts Elderly Person to provide the required information."",
+            ""Elderly Person corrects the form and resubmits, returning to Main Flow step 3.""
+          ]
+        },
+        {
+          ""condition"": ""A3 – No Legal Advisors are currently available"",
+          ""flow"": [
+            ""System informs Elderly Person that no advisors are available at the moment."",
+            ""System offers to schedule the consultation for a later date or to be notified when an advisor becomes available."",
+            ""If Elderly Person accepts, the request is stored as pending and the flow ends."",
+            ""If Elderly Person declines, the request is cancelled.""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Elderly Person"",
+          ""Legal Advisor""
+        ]
+      },
+      ""postconditions"": [
+        ""Consultation request is recorded in the system."",
+        ""Legal Advisor has scheduled a consultation (or the request is pending if no advisor was available)."",
+        ""Elderly Person receives a notification with the scheduled consultation details (or a pending‑status notice).""
+      ]
+    },
+    {
+      ""name"": ""Report Elder Abuse"",
+      ""id"": ""UC-02"",
+      ""description"": ""Elderly Person (or a concerned party) reports suspected elder abuse to trigger protective action by the appropriate authorities."",
+      ""primary_actor"": ""Elderly Person"",
+      ""secondary_actors"": [
+        ""Social Services Agency"",
+        ""Law Enforcement""
+      ],
+      ""preconditions"": [
+        ""Elderly Person has access to the system (login optional for anonymous reporting)."",
+        ""Law and Elderly Rights Management System is operational.""
+      ],
+      ""trigger"": ""Elderly Person accesses the \""Report Elder Abuse\"" function"",
+      ""main_flow"": [
+        ""1. System presents a reporting form with abuse categories and detail fields."",
+        ""2. Elderly Person selects the type of abuse, provides incident description, date, location, and any supporting evidence."",
+        ""3. Elderly Person submits the report."",
+        ""4. System validates the report; if required fields are missing, the flow diverts to Alternative Flow B2."",
+        ""5. System acknowledges receipt and generates a reference number."",
+        ""6. System forwards the report to the appropriate authority (Social Services Agency and/or Law Enforcement)."",
+        ""7. System sends a confirmation to the Elderly Person containing the reference number.""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""B1 – Anonymous reporting selected"",
+          ""flow"": [
+            ""System allows submission without requiring login."",
+            ""Proceed with Main Flow step 1.""
+          ]
+        },
+        {
+          ""condition"": ""B2 – Required fields are incomplete or invalid"",
+          ""flow"": [
+            ""System prompts Elderly Person to complete the missing information."",
+            ""Elderly Person corrects the form and resubmits, returning to Main Flow step 4.""
+          ]
+        },
+        {
+          ""condition"": ""B3 – Report indicates immediate danger"",
+          ""flow"": [
+            ""System automatically escalates the case by contacting emergency services (e.g., dialing 911 or invoking an emergency API)."",
+            ""System also forwards the report to Social Services Agency and Law Enforcement as in Main Flow step 6."",
+            ""Proceed to Main Flow step 7.""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Elderly Person"",
+          ""Social Services Agency"",
+          ""Law Enforcement""
+        ]
+      },
+      ""postconditions"": [
+        ""Report is recorded in the system with a unique reference number."",
+        ""Social Services Agency and/or Law Enforcement have been notified of the alleged abuse."",
+        ""Elderly Person (or anonymous reporter) receives a confirmation containing the reference number.""
+      ]
+    }
+  ],
+  ""package_validation"": {
+    ""cohesion_check"": ""pass"",
+    ""redundancy_check"": ""pass"",
+    ""uml_compliance"": ""pass"",
+    ""justification"": ""Both use cases share the primary actor (Elderly Person) and the same system boundary, forming a cohesive package that addresses legal assistance and protection of elderly rights. Actors, preconditions, triggers, main flows, alternative flows, relationships, and postconditions are expressed using Cockburn's structured natural language and conform to UML 2.5.1 notation. Missing associations have been added, external activities removed from main flows, and alternative flows clarified with proper condition labels.""
+  }
+}"
+7186ce51-3467-419e-8d0c-e39cab23e064,2025-12-16 22:39:07,openai/gpt-oss-120b,0.0,SUCCESS,15.6678,7394,4c742c106be675f865bfc980458e3c24946c2266f65bd4e2156481ee5448ade7,"{
+  ""package_name"": ""Law and Elderly Rights"",
+  ""system_boundary"": ""Elder Rights Management System"",
+  ""actors"": [
+    {
+      ""name"": ""Elderly Person"",
+      ""type"": ""primary"",
+      ""description"": ""An older individual seeking legal advice or reporting abuse""
+    },
+    {
+      ""name"": ""Legal Advisor"",
+      ""type"": ""secondary"",
+      ""description"": ""Qualified professional providing legal consultation to the elderly""
+    },
+    {
+      ""name"": ""Social Services Agency"",
+      ""type"": ""secondary"",
+      ""description"": ""Public agency responsible for welfare and protection of vulnerable persons""
+    },
+    {
+      ""name"": ""Law Enforcement"",
+      ""type"": ""secondary"",
+      ""description"": ""Police or other law‑enforcement body that investigates elder abuse""
+    }
+  ],
+  ""use_cases"": [
+    {
+      ""name"": ""Request Legal Consultation"",
+      ""id"": ""UC-01"",
+      ""description"": ""Elderly Person requests a professional legal consultation for advice on rights, estate planning, or other legal matters."",
+      ""primary_actor"": ""Elderly Person"",
+      ""secondary_actors"": [
+        ""Legal Advisor""
+      ],
+      ""preconditions"": [
+        ""Elderly Person has a registered account and is logged into the system"",
+        ""At least one Legal Advisor is available"",
+        ""Elder Rights Management System is operational""
+      ],
+      ""trigger"": ""Elderly Person selects the 'Request Legal Consultation' option"",
+      ""main_flow"": [
+        ""1. Elderly Person selects the 'Request Legal Consultation' option."",
+        ""2. System displays a consultation request form."",
+        ""3. Elderly Person completes the form with topic, preferred date/time, and contact details, then submits."",
+        ""4. System validates the input and confirms receipt of the request."",
+        ""5. System forwards the request to a Legal Advisor."",
+        ""6. Legal Advisor reviews the request and schedules a consultation."",
+        ""7. System records the scheduled consultation, updates the advisor's calendar, and notifies the Elderly Person of the consultation details.""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""Elderly Person is not logged in"",
+          ""flow"": [
+            ""System prompts the Elderly Person to log in."",
+            ""After successful login, the flow returns to main flow step 1.""
+          ]
+        },
+        {
+          ""condition"": ""Required fields are missing on the request form"",
+          ""flow"": [
+            ""System prompts the Elderly Person to provide the missing information."",
+            ""Elderly Person corrects the form and resubmits, returning to main flow step 3.""
+          ]
+        },
+        {
+          ""condition"": ""No Legal Advisors are currently available"",
+          ""flow"": [
+            ""System informs the Elderly Person that no advisors are available."",
+            ""System offers to schedule the consultation for a later time or to be notified when an advisor becomes available."",
+            ""If the Elderly Person accepts, the request is stored and the flow ends; otherwise, the request is cancelled.""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Elderly Person"",
+          ""Legal Advisor""
+        ]
+      },
+      ""postconditions"": [
+        ""Consultation request is recorded in the system"",
+        ""A consultation appointment is scheduled (or the request is stored for later scheduling)"",
+        ""Legal Advisor's schedule is updated"",
+        ""Notification with consultation details (or postponement information) is sent to the Elderly Person""
+      ]
+    },
+    {
+      ""name"": ""Report Elder Abuse"",
+      ""id"": ""UC-02"",
+      ""description"": ""Elderly Person (or a concerned party) reports suspected elder abuse to trigger protective actions by authorities."",
+      ""primary_actor"": ""Elderly Person"",
+      ""secondary_actors"": [
+        ""Social Services Agency"",
+        ""Law Enforcement""
+      ],
+      ""preconditions"": [
+        ""Elderly Person has access to the system (login optional for anonymous reporting)"",
+        ""Elder Rights Management System is operational""
+      ],
+      ""trigger"": ""Elderly Person accesses the 'Report Elder Abuse' function"",
+      ""main_flow"": [
+        ""1. System presents a reporting form with categories and detail fields."",
+        ""2. Elderly Person selects the type of abuse, provides incident description, date, location, and any supporting evidence."",
+        ""3. Elderly Person submits the report."",
+        ""4. System validates the report and acknowledges receipt."",
+        ""5. System forwards the report to the appropriate authority (Social Services Agency and/or Law Enforcement)."",
+        ""6. System generates a reference number and sends a confirmation to the Elderly Person.""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""Elderly Person chooses anonymous reporting"",
+          ""flow"": [
+            ""System allows submission without requiring login."",
+            ""Proceed with main flow steps 1‑6.""
+          ]
+        },
+        {
+          ""condition"": ""Required fields are incomplete"",
+          ""flow"": [
+            ""System prompts the Elderly Person to complete the missing fields."",
+            ""Elderly Person provides the missing information and returns to main flow step 2.""
+          ]
+        },
+        {
+          ""condition"": ""Report indicates immediate danger"",
+          ""flow"": [
+            ""System escalates the case by automatically contacting emergency services (e.g., dialing 911 or notifying a designated emergency response unit)."",
+            ""System also forwards the report to Social Services Agency and Law Enforcement as in the main flow.""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Elderly Person"",
+          ""Social Services Agency"",
+          ""Law Enforcement""
+        ]
+      },
+      ""postconditions"": [
+        ""Report is recorded in the system with a unique reference number"",
+        ""Report is forwarded to the relevant authorities"",
+        ""Acknowledgment with reference number is sent to the reporter (if contact information is provided)"",
+        ""Authorities have initiated or scheduled an investigation""
+      ]
+    }
+  ],
+  ""package_validation"": {
+    ""cohesion_check"": ""pass"",
+    ""redundancy_check"": ""pass"",
+    ""uml_compliance"": ""pass"",
+    ""justification"": ""All actors are correctly typed and described; each use case includes explicit trigger, preconditions, main flow, alternative flows, postconditions, and actor associations. Alternative flows are modeled within the use case rather than as separate <<extend>> use cases, complying with Cockburn's methodology. The package is cohesive (both use cases address legal support and protection of elderly rights) and non‑redundant.""
+  }
+}"
+81fb74ba-2d1d-47ee-94a5-b4dc3495f102,2025-12-16 22:39:45,openai/gpt-oss-120b,0.0,SUCCESS,17.9339,8858,4c742c106be675f865bfc980458e3c24946c2266f65bd4e2156481ee5448ade7,"{
+  ""package_name"": ""Law and Elderly Rights"",
+  ""system_boundary"": ""Elder Rights Management System"",
+  ""actors"": [
+    {
+      ""name"": ""Elderly Person"",
+      ""type"": ""primary"",
+      ""description"": ""The senior individual seeking legal advice, protection, or reporting abuse""
+    },
+    {
+      ""name"": ""Legal Advisor"",
+      ""type"": ""secondary"",
+      ""description"": ""Qualified professional who provides legal consultation to the elderly person""
+    },
+    {
+      ""name"": ""Social Services Agency"",
+      ""type"": ""secondary"",
+      ""description"": ""Public agency responsible for welfare and protective services for elders""
+    },
+    {
+      ""name"": ""Law Enforcement"",
+      ""type"": ""secondary"",
+      ""description"": ""Police or other law‑enforcement body that investigates criminal elder‑abuse cases""
+    },
+    {
+      ""name"": ""Emergency Services"",
+      ""type"": ""secondary"",
+      ""description"": ""Agency (e.g., 911) that provides immediate response when a report indicates imminent danger""
+    }
+  ],
+  ""use_cases"": [
+    {
+      ""name"": ""Request Legal Consultation"",
+      ""id"": ""UC-01"",
+      ""description"": ""Elderly Person requests a professional legal consultation to obtain advice on rights, estate planning, or other legal matters."",
+      ""primary_actor"": ""Elderly Person"",
+      ""secondary_actors"": [
+        ""Legal Advisor""
+      ],
+      ""preconditions"": [
+        ""Elderly Person has a registered account and is logged into the system"",
+        ""At least one Legal Advisor is available"",
+        ""Elder Rights Management System is operational""
+      ],
+      ""trigger"": ""Elderly Person selects the 'Request Legal Consultation' function"",
+      ""main_flow"": [
+        ""1. Elderly Person selects the 'Request Legal Consultation' option."",
+        ""2. System displays a consultation request form."",
+        ""3. Elderly Person completes the form with topic, preferred date/time, and contact details, then submits."",
+        ""4. System validates the input and confirms receipt of the request."",
+        ""5. System forwards the request to an available Legal Advisor."",
+        ""6. Legal Advisor reviews the request and proposes a consultation schedule."",
+        ""7. System records the scheduled consultation, updates the Legal Advisor’s calendar, and notifies the Elderly Person of the consultation details."",
+        ""8. System logs the scheduled consultation for reporting purposes.""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""Elderly Person is not logged in"",
+          ""flow"": [
+            ""System prompts Elderly Person to log in."",
+            ""After successful authentication, the flow returns to main flow step 1.""
+          ]
+        },
+        {
+          ""condition"": ""Required fields are missing"",
+          ""flow"": [
+            ""System prompts Elderly Person to provide the missing information."",
+            ""After completion, the flow returns to main flow step 3.""
+          ]
+        },
+        {
+          ""condition"": ""No Legal Advisor is currently available"",
+          ""flow"": [
+            ""System informs Elderly Person of the unavailability."",
+            ""System offers to place the request on a waiting list or to schedule at a later time."",
+            ""Elderly Person may accept the offer (returning to step 5) or cancel the request.""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Elderly Person"",
+          ""Legal Advisor""
+        ]
+      },
+      ""postconditions"": [
+        ""Consultation request is recorded in the system."",
+        ""A consultation schedule is confirmed and stored."",
+        ""Legal Advisor’s calendar reflects the new appointment."",
+        ""Notification of the scheduled consultation is sent to the Elderly Person."",
+        ""If the request is cancelled, no appointment is recorded.""
+      ]
+    },
+    {
+      ""name"": ""Report Elder Abuse"",
+      ""id"": ""UC-02"",
+      ""description"": ""Elderly Person (or a concerned party) reports suspected elder abuse to initiate protective action by the appropriate authorities."",
+      ""primary_actor"": ""Elderly Person"",
+      ""secondary_actors"": [
+        ""Social Services Agency"",
+        ""Law Enforcement"",
+        ""Emergency Services""
+      ],
+      ""preconditions"": [
+        ""Elderly Person has access to the system (login optional for anonymous reporting)"",
+        ""Elder Rights Management System is operational""
+      ],
+      ""trigger"": ""Elderly Person selects the 'Report Elder Abuse' function"",
+      ""main_flow"": [
+        ""1. Elderly Person accesses the 'Report Elder Abuse' function (may be anonymously)."",
+        ""2. System presents a reporting form with abuse categories and detail fields."",
+        ""3. Elderly Person selects the type of abuse and provides incident description, date, location, and any supporting evidence."",
+        ""4. Elderly Person submits the report."",
+        ""5. System validates the report, acknowledges receipt, and generates a reference number."",
+        ""6. System forwards the report to the appropriate authority (Social Services Agency and/or Law Enforcement) based on the selected abuse type."",
+        ""7. System sends a confirmation to the Elderly Person (or displays the reference number if anonymous)."",
+        ""8. The receiving authority initiates an investigation based on the report.""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""Anonymous reporting is chosen"",
+          ""flow"": [
+            ""System allows submission without requiring login."",
+            ""System still generates a reference number but does not associate it with personal identifying information.""
+          ]
+        },
+        {
+          ""condition"": ""Required fields are incomplete"",
+          ""flow"": [
+            ""System prompts Elderly Person to complete the missing fields."",
+            ""After completion, the flow returns to main flow step 3.""
+          ]
+        },
+        {
+          ""condition"": ""Report indicates immediate danger"",
+          ""flow"": [
+            ""System escalates the situation by automatically contacting Emergency Services (e.g., dialing 911)."",
+            ""System also forwards the report to Social Services Agency and Law Enforcement."",
+            ""System provides the reference number to the reporter (if not anonymous).""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Elderly Person"",
+          ""Social Services Agency"",
+          ""Law Enforcement"",
+          ""Emergency Services""
+        ]
+      },
+      ""postconditions"": [
+        ""Report is recorded in the system with a reference number."",
+        ""Report is forwarded to Social Services Agency and/or Law Enforcement."",
+        ""If immediate danger was indicated, Emergency Services have been notified."",
+        ""Authorities have begun or will begin an investigation.""
+      ]
+    }
+  ],
+  ""package_validation"": {
+    ""cohesion_check"": ""pass"",
+    ""redundancy_check"": ""pass"",
+    ""uml_compliance"": ""pass"",
+    ""justification"": ""All actors are explicitly described and correctly typed. Each use case includes a clear trigger, complete pre‑conditions, a system‑centric main flow (steps outside the system boundary have been removed), well‑structured alternative flows expressed as extensions, explicit post‑conditions, and a complete relationships block listing associations. No duplicate functionality exists between the two use cases, and the package addresses a single business domain (elder rights protection), satisfying cohesion. The model conforms to UML 2.5.1 notation and Cockburn’s use‑case methodology.""
+  }
+}"
+bf518f93-b78e-4ea7-971d-5476baffa6ad,2025-12-17 17:48:28,openai/gpt-oss-120b,0.0,SUCCESS,23.5751,10083,4c742c106be675f865bfc980458e3c24946c2266f65bd4e2156481ee5448ade7,"{
+  ""package_name"": ""Law and Elderly Rights"",
+  ""system_boundary"": ""Elder Rights Management System"",
+  ""actors"": [
+    {
+      ""name"": ""Elderly Person"",
+      ""type"": ""primary"",
+      ""description"": ""The senior individual seeking legal advice or reporting abuse""
+    },
+    {
+      ""name"": ""Legal Advisor"",
+      ""type"": ""secondary"",
+      ""description"": ""Qualified professional who provides legal consultations to elderly persons""
+    },
+    {
+      ""name"": ""Social Services Agency"",
+      ""type"": ""secondary"",
+      ""description"": ""Public agency responsible for welfare and protective services for elders""
+    },
+    {
+      ""name"": ""Law Enforcement"",
+      ""type"": ""secondary"",
+      ""description"": ""Police or other law‑enforcement body that investigates criminal elder abuse""
+    },
+    {
+      ""name"": ""Notification Service"",
+      ""type"": ""secondary"",
+      ""description"": ""System component that delivers email/SMS"
+a752dd0b-fdf0-4328-b5dc-f140b7bc6bc4,2025-12-17 17:49:12,openai/gpt-oss-120b,0.0,API_FAILURE (RateLimitError),0.4991,0,4c742c106be675f865bfc980458e3c24946c2266f65bd4e2156481ee5448ade7,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01jbcwp2gsfp7937xn9hssbbxj` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199951, Requested 1892. Please try again in 13m16.175999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+514c18e4-76ef-4968-b96d-dfcca6db1a4f,2025-12-17 22:30:45,openai/gpt-oss-120b,0.0,LOGIC_FAILURE (Empty or Incomplete Output),22.1230,10083,4c742c106be675f865bfc980458e3c24946c2266f65bd4e2156481ee5448ade7,
+43b88054-0753-4b81-8883-5679988e40a3,2025-12-17 22:32:20,openai/gpt-oss-120b,0.0,SUCCESS,22.2391,9480,4c742c106be675f865bfc980458e3c24946c2266f65bd4e2156481ee5448ade7,"{
+  ""package_name"": ""Law and Elderly Rights"",
+  ""system_boundary"": ""Elder Rights Management System"",
+  ""actors"": [
+    {
+      ""name"": ""Elderly Person"",
+      ""type"": ""primary"",
+      ""description"": ""Primary user seeking legal advice or reporting abuse""
+    },
+    {
+      ""name"": ""Legal Advisor"",
+      ""type"": ""secondary"",
+      ""description"": ""Professional providing legal consultation services""
+    },
+    {
+      ""name"": ""Social Services Agency"",
+      ""type"": ""secondary"",
+      ""description"": ""Agency responsible for protective services and welfare of the elderly""
+    },
+    {
+      ""name"": ""Law Enforcement"",
+      ""type"": ""secondary"",
+      ""description"": ""Police authority responsible for investigating criminal aspects of elder abuse""
+    }
+  ],
+  ""use_cases"": [
+    {
+      ""name"": ""Request Legal Consultation"",
+      ""id"": ""UC-01"",
+      ""description"": ""Elderly Person requests a professional legal consultation to obtain advice on rights, estate planning, or other legal matters"",
+      ""primary_actor"": ""Elderly Person"",
+      ""secondary_actors"": [
+        ""Legal Advisor""
+      ],
+      ""preconditions"": [
+        ""Elderly Person has a registered account and is logged into the system"",
+        ""At least one Legal Advisor is available"",
+        ""Elder Rights Management System is operational""
+      ],
+      ""trigger"": ""Elderly Person selects the 'Request Legal Consultation' option"",
+      ""main_flow"": [
+        ""1. System displays a consultation request form"",
+        ""2. Elderly Person completes the form with topic, preferred date/time, and contact details, then submits"",
+        ""3. System validates the input; if validation succeeds, system confirms receipt of the request"",
+        ""4. System forwards the validated request to an available Legal Advisor"",
+        ""5. Legal Advisor reviews the request via the system and selects a consultation date/time"",
+        ""6. System records the scheduled consultation, updates the Legal Advisor's calendar, and notifies the Elderly Person with the consultation details""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""Elderly Person is not authenticated"",
+          ""flow"": [
+            ""System prompts Elderly Person to log in"",
+            ""After successful login, return to main flow step 1""
+          ]
+        },
+        {
+          ""condition"": ""Required fields are missing or invalid"",
+          ""flow"": [
+            ""System displays error messages indicating the missing or invalid fields"",
+            ""Elderly Person corrects the input and resubmits, returning to main flow step 2""
+          ]
+        },
+        {
+          ""condition"": ""No Legal Advisor is currently available"",
+          ""flow"": [
+            ""System informs Elderly Person of unavailability"",
+            ""System offers to place the request on a waiting list or to schedule at a later time"",
+            ""Elderly Person chooses an option; if a later time is chosen, the request is stored for future processing""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Elderly Person"",
+          ""Legal Advisor""
+        ]
+      },
+      ""postconditions"": [
+        ""Consultation request is recorded in the system"",
+        ""Legal Advisor has scheduled a consultation"",
+        ""Elderly Person has been notified of the scheduled consultation details"",
+        ""System calendars for both parties are updated""
+      ]
+    },
+    {
+      ""name"": ""Report Elder Abuse"",
+      ""id"": ""UC-02"",
+      ""description"": ""Elderly Person (or concerned party) reports suspected elder abuse to initiate protective action by authorities"",
+      ""primary_actor"": ""Elderly Person"",
+      ""secondary_actors"": [
+        ""Social Services Agency"",
+        ""Law Enforcement""
+      ],
+      ""preconditions"": [
+        ""Elderly Person has access to the system (login optional for anonymous reporting)"",
+        ""Elder Rights Management System is operational""
+      ],
+      ""trigger"": ""Elderly Person accesses the 'Report Elder Abuse' function"",
+      ""main_flow"": [
+        ""1. System presents a reporting form with categories and detail fields"",
+        ""2. Elderly Person selects the type of abuse, provides incident description, date, location, and any supporting evidence, then submits the report"",
+        ""3. System validates the report; if validation succeeds, system acknowledges receipt and generates a reference number"",
+        ""4. System forwards the validated report to the appropriate authority (Social Services Agency, Law Enforcement, or both) based on the selected abuse type"",
+        ""5. System sends a confirmation message to the Elderly Person containing the reference number and next steps""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""Elderly Person chooses anonymous reporting"",
+          ""flow"": [
+            ""System allows submission without requiring authentication"",
+            ""Reference number is generated without linking to a user account""
+          ]
+        },
+        {
+          ""condition"": ""Required fields are missing or invalid"",
+          ""flow"": [
+            ""System displays error messages indicating the missing or invalid fields"",
+            ""Elderly Person corrects the input and resubmits, returning to main flow step 2""
+          ]
+        },
+        {
+          ""condition"": ""Report indicates immediate danger to the elder"",
+          ""flow"": [
+            ""System automatically contacts emergency services (e.g., 911) and notifies the appropriate authorities"",
+            ""System also forwards the report as in the main flow""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Elderly Person"",
+          ""Social Services Agency"",
+          ""Law Enforcement""
+        ]
+      },
+      ""postconditions"": [
+        ""Report is recorded in the system with a unique reference number"",
+        ""Report has been forwarded to the appropriate authority"",
+        ""Elderly Person has received a confirmation with the reference number"",
+        ""Audit log entry created for the report""
+      ]
+    }
+  ],
+  ""package_validation"": {
+    ""cohesion_check"": ""pass"",
+    ""redundancy_check"": ""pass"",
+    ""uml_compliance"": ""pass"",
+    ""justification"": ""Use cases have been refined to keep all steps within system responsibility, explicit triggers and postconditions added, alternative flows expressed as <<extend>>‑style steps, and actor associations listed. External actions (e.g., attending a consultation, authority investigation) have been removed from the main flows and placed in postconditions. The package remains cohesive, non‑redundant, and fully compliant with UML 2.5.1 and Cockburn methodology.""
+  }
+}"
+0ea28c2b-dc5b-4f2d-b316-ea267120e9f2,2025-12-17 22:33:30,openai/gpt-oss-120b,0.0,SUCCESS,22.6530,10083,4c742c106be675f865bfc980458e3c24946c2266f65bd4e2156481ee5448ade7,"{
+  ""package_name"": ""Law and Elderly Rights"",
+  ""system_boundary"": ""Elder Rights Management System"",
+  ""actors"": [
+    {
+      ""name"": ""Elderly Person"",
+      ""type"": ""primary"",
+      ""description"": ""An older individual who uses"

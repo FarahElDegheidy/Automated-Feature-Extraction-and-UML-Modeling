@@ -1,0 +1,1552 @@
+run_id,timestamp,model,temperature,status,duration_s,estimated_tokens,system_prompt_hash,final_output_summary
+--- SUMMARY (10 Total Runs) ---,2025-12-17 11:04:26,openai/gpt-oss-120b,0.0,Fail Rate: 0.00%,Total: 184.6672s,Total: 89738,4c742c106be675f865bfc980458e3c24946c2266f65bd4e2156481ee5448ade7,"API Fails: 0, Logic Fails: 0"
+9479f753-4229-4ed3-bb72-b0c33c1acd38,2025-12-15 17:12:45,openai/gpt-oss-120b,0.0,SUCCESS,18.3836,9072,4c742c106be675f865bfc980458e3c24946c2266f65bd4e2156481ee5448ade7,"{
+  ""package_name"": ""Health and Medical Consultations"",
+  ""system_boundary"": ""Health and Medical Consultations System"",
+  ""actors"": [
+    {
+      ""name"": ""Patient"",
+      ""type"": ""primary"",
+      ""description"": ""End-user seeking medical consultation services""
+    },
+    {
+      ""name"": ""Healthcare Provider"",
+      ""type"": ""secondary"",
+      ""description"": ""Medical professional delivering consultations""
+    },
+    {
+      ""name"": ""Payment Service"",
+      ""type"": ""secondary"",
+      ""description"": ""External service that authorizes and processes payment transactions""
+    },
+    {
+      ""name"": ""Notification Service"",
+      ""type"": ""secondary"",
+      ""description"": ""External service responsible for delivering notifications (email, SMS, push) to patients and providers""
+    },
+    {
+      ""name"": ""Telehealth Service"",
+      ""type"": ""secondary"",
+      ""description"": ""External platform that provides video/audio communication for remote consultations""
+    }
+  ],
+  ""use_cases"": [
+    {
+      ""name"": ""Schedule Medical Consultation"",
+      ""id"": ""UC-01"",
+      ""description"": ""Patient arranges a future appointment with a healthcare provider for a medical consultation"",
+      ""primary_actor"": ""Patient"",
+      ""secondary_actors"": [
+        ""Healthcare Provider"",
+        ""Payment Service"",
+        ""Notification Service""
+      ],
+      ""preconditions"": [
+        ""Patient is authenticated and has an active account"",
+        ""Patient has a valid payment method on file or insurance information"",
+        ""Health and Medical Consultations System is operational""
+      ],
+      ""trigger"": ""Patient selects the 'Schedule Consultation' function"",
+      ""main_flow"": [
+        ""1. Patient selects 'Schedule Consultation'"",
+        ""2. System displays a list of available healthcare providers and specialties"",
+        ""3. Patient chooses a provider and a preferred date/time slot"",
+        ""4. System checks the availability of the selected slot"",
+        ""5. System presents confirmation details and any required co‑payment"",
+        ""6. Patient confirms the appointment and provides payment information if required"",
+        ""7. System forwards payment information to Payment Service for authorization"",
+        ""8. Upon successful payment, System records the appointment, updates the provider’s schedule, and sends confirmation notifications via Notification Service""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""No available slots for the selected provider"",
+          ""flow"": [
+            ""System informs patient of unavailability"",
+            ""Patient selects a different provider or an alternative time, returning to main flow step 3""
+          ]
+        },
+        {
+          ""condition"": ""Payment failure"",
+          ""flow"": [
+            ""Payment Service returns an error"",
+            ""System notifies patient of the payment error"",
+            ""Patient retries payment or selects a different payment method, returning to main flow step 6"",
+            ""If patient aborts, the process terminates without creating an appointment""
+          ]
+        },
+        {
+          ""condition"": ""Patient aborts scheduling before confirmation"",
+          ""flow"": [
+            ""Patient cancels the process"",
+            ""System discards provisional data and returns to the main menu""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Patient"",
+          ""Healthcare Provider"",
+          ""Payment Service"",
+          ""Notification Service""
+        ]
+      },
+      ""postconditions"": [
+        ""Appointment is recorded in the system"",
+        ""Provider’s schedule reflects the new appointment"",
+        ""Payment transaction is recorded if a co‑payment was required"",
+        ""Confirmation notifications are sent to patient and provider""
+      ]
+    },
+    {
+      ""name"": ""Receive Medical Consultation"",
+      ""id"": ""UC-02"",
+      ""description"": ""Patient obtains a medical consultation at the scheduled time, either in‑person or via telehealth"",
+      ""primary_actor"": ""Patient"",
+      ""secondary_actors"": [
+        ""Healthcare Provider"",
+        ""Telehealth Service"",
+        ""Notification Service""
+      ],
+      ""preconditions"": [
+        ""Patient has a confirmed appointment"",
+        ""Patient is authenticated"",
+        ""Scheduled time has arrived"",
+        ""Healthcare Provider is available"",
+        ""Health and Medical Consultations System is operational""
+      ],
+      ""trigger"": ""Scheduled time arrives and patient initiates the consultation session (e.g., clicks 'Join Consultation' or arrives at the clinic)"",
+      ""main_flow"": [
+        ""1. Patient initiates the consultation session"",
+        ""2. System verifies patient identity and appointment status"",
+        ""3. System requests a communication channel from Telehealth Service (for remote) or prepares an in‑person check‑in"",
+        ""4. Healthcare Provider joins the session"",
+        ""5. Consultation proceeds: provider gathers information, provides diagnosis or advice"",
+        ""6. Provider records consultation notes and any follow‑up actions"",
+        ""7. System sends a consultation summary to the patient via Notification Service and updates the medical record""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""Patient attempts to join before the scheduled time"",
+          ""flow"": [
+            ""System informs patient of the remaining wait time"",
+            ""Patient may wait or request rescheduling, returning to main flow after the scheduled time""
+          ]
+        },
+        {
+          ""condition"": ""Technical failure during a telehealth session"",
+          ""flow"": [
+            ""System notifies both parties of the issue"",
+            ""Patient and provider switch to an alternative channel (e.g., phone) or agree to reschedule"",
+            ""If rescheduling is chosen, the process terminates and a new appointment may be scheduled""
+          ]
+        },
+        {
+          ""condition"": ""Provider cancels the appointment"",
+          ""flow"": [
+            ""System notifies patient of the cancellation via Notification Service"",
+            ""Patient may request a new appointment, leading to the 'Schedule Medical Consultation' use case""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Patient"",
+          ""Healthcare Provider"",
+          ""Telehealth Service"",
+          ""Notification Service""
+        ]
+      },
+      ""postconditions"": [
+        ""Consultation is completed"",
+        ""Consultation summary is delivered to patient"",
+        ""Medical record is updated with notes and follow‑up actions""
+      ]
+    }
+  ],
+  ""package_validation"": {
+    ""cohesion_check"": ""pass"",
+    ""redundancy_check"": ""pass"",
+    ""uml_compliance"": ""pass"",
+    ""justification"": ""All actors referenced in the flows are explicitly modeled; missing secondary actors (Payment Service, Notification Service, Telehealth Service) have been added. Alternative flows are expressed as numbered steps rather than <<extend>> stereotypes, preserving Cockburn clarity. No include/extend relationships are required because each use case is self‑contained. Preconditions, triggers, main flows, alternative flows, and postconditions are now complete and logically consistent with UML 2.5.1 and Cockburn methodology.""
+  }
+}"
+eff7b574-198a-47bc-b089-2c8e4a7b3464,2025-12-15 17:17:38,openai/gpt-oss-120b,0.0,SUCCESS,16.7936,8602,4c742c106be675f865bfc980458e3c24946c2266f65bd4e2156481ee5448ade7,"{
+  ""package_name"": ""Health and Medical Consultations"",
+  ""system_boundary"": ""Health and Medical Consultations System"",
+  ""actors"": [
+    {
+      ""name"": ""Patient"",
+      ""type"": ""primary"",
+      ""description"": ""The end‑user seeking medical consultation services""
+    },
+    {
+      ""name"": ""Healthcare Provider"",
+      ""type"": ""secondary"",
+      ""description"": ""Medical professional providing consultations""
+    },
+    {
+      ""name"": ""Payment Service"",
+      ""type"": ""secondary"",
+      ""description"": ""External service that processes payment transactions""
+    },
+    {
+      ""name"": ""Notification Service"",
+      ""type"": ""secondary"",
+      ""description"": ""External service that sends notifications to patients and providers""
+    },
+    {
+      ""name"": ""Communication Service"",
+      ""type"": ""secondary"",
+      ""description"": ""Telehealth platform that establishes video, audio, or chat communication channels""
+    },
+    {
+      ""name"": ""Medical Record Service"",
+      ""type"": ""secondary"",
+      ""description"": ""External service that persists and manages patients' medical records""
+    }
+  ],
+  ""use_cases"": [
+    {
+      ""name"": ""Schedule Medical Consultation"",
+      ""id"": ""UC-01"",
+      ""description"": ""Patient arranges a future appointment with a healthcare provider for a medical consultation."",
+      ""primary_actor"": ""Patient"",
+      ""secondary_actors"": [
+        ""Healthcare Provider"",
+        ""Payment Service"",
+        ""Notification Service""
+      ],
+      ""preconditions"": [
+        ""Patient is authenticated and has an active account"",
+        ""Patient has a valid payment method on file or insurance information"",
+        ""Health and Medical Consultations System is operational"",
+        ""At least one healthcare provider with available slots exists""
+      ],
+      ""trigger"": ""Patient selects the \""Schedule Consultation\"" function"",
+      ""main_flow"": [
+        ""1. Patient selects \""Schedule Consultation\"""",
+        ""2. System displays a list of available healthcare providers and specialties"",
+        ""3. Patient chooses a provider and a preferred date/time slot"",
+        ""4. System checks the availability of the selected slot"",
+        ""5. System calculates any required co‑payment and presents confirmation details"",
+        ""6. Patient confirms the appointment and, if required, provides payment information"",
+        ""7. System forwards payment details to Payment Service for authorization"",
+        ""8. Payment Service returns success or failure"",
+        ""9. Upon successful payment (or if no payment is required), System records the appointment, updates the provider’s schedule, and sends confirmation notifications via Notification Service to patient and provider"",
+        ""10. System logs the transaction and displays a confirmation screen to the patient""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""No available slots for the selected provider"",
+          ""flow"": [
+            ""System informs patient of unavailability"",
+            ""Patient selects a different provider or an alternative time, returning to main flow step 3""
+          ]
+        },
+        {
+          ""condition"": ""Payment failure"",
+          ""flow"": [
+            ""Payment Service returns an error"",
+            ""System notifies patient of the payment failure"",
+            ""Patient retries payment or selects a different payment method, returning to main flow step 6"",
+            ""If patient aborts, the process terminates with cancellation""
+          ]
+        },
+        {
+          ""condition"": ""Patient aborts scheduling before confirmation"",
+          ""flow"": [
+            ""Patient cancels the process"",
+            ""System discards provisional data and returns to the main menu""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Patient"",
+          ""Healthcare Provider"",
+          ""Payment Service"",
+          ""Notification Service""
+        ]
+      },
+      ""postconditions"": [
+        ""Appointment is recorded in the system"",
+        ""Provider’s schedule is updated"",
+        ""Payment transaction is recorded (if applicable)"",
+        ""Confirmation notifications are sent to patient and provider""
+      ]
+    },
+    {
+      ""name"": ""Receive Medical Consultation"",
+      ""id"": ""UC-02"",
+      ""description"": ""Patient obtains a medical consultation at the scheduled time, either in‑person or via telehealth."",
+      ""primary_actor"": ""Patient"",
+      ""secondary_actors"": [
+        ""Healthcare Provider"",
+        ""Communication Service"",
+        ""Medical Record Service"",
+        ""Notification Service""
+      ],
+      ""preconditions"": [
+        ""Patient has a confirmed appointment"",
+        ""Patient is authenticated"",
+        ""Scheduled time has arrived"",
+        ""Healthcare Provider is available"",
+        ""Health and Medical Consultations System is operational""
+      ],
+      ""trigger"": ""Scheduled time arrives and patient initiates the consultation session (e.g., clicks “Join Consultation” or checks in at the clinic)"",
+      ""main_flow"": [
+        ""1. Patient initiates the consultation session (clicks “Join Consultation” link or checks in at the clinic)"",
+        ""2. System verifies patient identity and appointment status"",
+        ""3. System requests Communication Service to establish a communication channel (video call, chat, or in‑person check‑in)"",
+        ""4. Healthcare Provider joins the session"",
+        ""5. Consultation proceeds: provider gathers information, provides diagnosis or advice"",
+        ""6. Provider records consultation notes"",
+        ""7. System forwards notes to Medical Record Service for persistence"",
+        ""8. System generates a consultation summary and sends it to the patient via Notification Service"",
+        ""9. System updates the medical record with the consultation details""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""Patient attempts to join before the scheduled time"",
+          ""flow"": [
+            ""System informs patient of the remaining wait time"",
+            ""Patient may wait or request rescheduling, returning to main flow step 1 after rescheduling""
+          ]
+        },
+        {
+          ""condition"": ""Technical failure during a telehealth session"",
+          ""flow"": [
+            ""System notifies both parties of the issue"",
+            ""System invokes Communication Service to switch to an alternative channel (e.g., phone) or suggests rescheduling"",
+            ""If rescheduling is chosen, the process returns to the Schedule Medical Consultation use case""
+          ]
+        },
+        {
+          ""condition"": ""Provider cancels the appointment"",
+          ""flow"": [
+            ""System notifies patient of the cancellation"",
+            ""Patient may request a new appointment, invoking the Schedule Medical Consultation use case""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Patient"",
+          ""Healthcare Provider"",
+          ""Communication Service"",
+          ""Medical Record Service"",
+          ""Notification Service""
+        ]
+      },
+      ""postconditions"": [
+        ""Consultation is completed"",
+        ""Consultation notes are recorded"",
+        ""Medical record is updated with consultation details"",
+        ""Consultation summary is delivered to the patient""
+      ]
+    }
+  ],
+  ""package_validation"": {
+    ""cohesion_check"": ""pass"",
+    ""redundancy_check"": ""pass"",
+    ""uml_compliance"": ""pass"",
+    ""justification"": ""Added secondary actors (Payment Service, Notification Service, Communication Service, Medical Record Service) to reflect external systems interacting with the system as required by the use case steps. Refined preconditions to include payment method, provider availability, and provider presence. Introduced explicit payment processing steps and handling of payment success/failure. Defined clear trigger events for both use cases. Expanded main flows to show interactions with secondary actors (payment authorization, notification delivery, communication channel establishment, medical record persistence). Specified postconditions for each use case. Listed associations for each use case to satisfy UML relationship requirements. Kept include/extend relationships empty because no reusable sub‑use cases are defined. All modifications preserve the original intent while achieving full UML 2.5.1 compliance and adherence to Cockburn's use‑case methodology.""
+  }
+}"
+5f17e272-be23-4365-8349-2a02c27475b2,2025-12-15 17:19:07,openai/gpt-oss-120b,0.0,SUCCESS,14.9369,7602,4c742c106be675f865bfc980458e3c24946c2266f65bd4e2156481ee5448ade7,"{
+  ""package_name"": ""Health and Medical Consultations"",
+  ""system_boundary"": ""Health and Medical Consultations System"",
+  ""actors"": [
+    {
+      ""name"": ""Patient"",
+      ""type"": ""primary"",
+      ""description"": ""The end‑user seeking medical consultation services""
+    },
+    {
+      ""name"": ""Healthcare Provider"",
+      ""type"": ""secondary"",
+      ""description"": ""Medical professional who delivers the consultation""
+    },
+    {
+      ""name"": ""Payment Service"",
+      ""type"": ""secondary"",
+      ""description"": ""External service that processes payment transactions for consultation fees""
+    },
+    {
+      ""name"": ""Notification Service"",
+      ""type"": ""secondary"",
+      ""description"": ""External service that sends notifications (e.g., email, SMS) to patients and providers""
+    },
+    {
+      ""name"": ""Medical Record Service"",
+      ""type"": ""secondary"",
+      ""description"": ""External service that stores and updates patients' medical records""
+    }
+  ],
+  ""use_cases"": [
+    {
+      ""name"": ""Schedule Medical Consultation"",
+      ""id"": ""UC-01"",
+      ""description"": ""Patient arranges a future appointment with a healthcare provider for a medical consultation"",
+      ""primary_actor"": ""Patient"",
+      ""secondary_actors"": [
+        ""Healthcare Provider"",
+        ""Payment Service"",
+        ""Notification Service""
+      ],
+      ""preconditions"": [
+        ""Patient is authenticated and has an active account"",
+        ""Patient has a valid payment method or insurance information if a co‑payment is required"",
+        ""Health and Medical Consultations System is operational""
+      ],
+      ""trigger"": ""Patient selects the 'Schedule Consultation' function"",
+      ""main_flow"": [
+        ""1. Patient selects the “Schedule Consultation” function."",
+        ""2. System displays a list of available healthcare providers and specialties."",
+        ""3. Patient chooses a provider and a preferred date/time slot."",
+        ""4. System checks the availability of the selected slot."",
+        ""5. System presents confirmation details and any required co‑payment."",
+        ""6. Patient confirms the appointment and provides payment information if required."",
+        ""7. System forwards payment information to the Payment Service for authorization."",
+        ""8. Upon successful payment, System records the appointment, updates the provider’s schedule, and sends confirmation notifications via the Notification Service to both patient and provider.""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""No available slots for the selected provider"",
+          ""flow"": [
+            ""1. System informs patient of unavailability."",
+            ""2. Patient selects a different provider or an alternative time, returning to main flow step 3.""
+          ]
+        },
+        {
+          ""condition"": ""Payment failure"",
+          ""flow"": [
+            ""1. Payment Service returns an error."",
+            ""2. System notifies patient of the payment error."",
+            ""3. Patient retries payment or selects a different payment method, returning to main flow step 6."",
+            ""4. If patient aborts, the scheduling process is cancelled.""
+          ]
+        },
+        {
+          ""condition"": ""Patient aborts scheduling before confirmation"",
+          ""flow"": [
+            ""1. Patient cancels the process."",
+            ""2. System discards provisional data and returns to the main menu.""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Patient"",
+          ""Healthcare Provider"",
+          ""Payment Service"",
+          ""Notification Service""
+        ]
+      },
+      ""postconditions"": [
+        ""Appointment is recorded in the system"",
+        ""Provider's schedule is updated"",
+        ""Payment transaction is recorded (if applicable)"",
+        ""Confirmation notifications are sent to patient and provider""
+      ]
+    },
+    {
+      ""name"": ""Receive Medical Consultation"",
+      ""id"": ""UC-02"",
+      ""description"": ""Patient obtains a medical consultation at the scheduled time, either in‑person or via telehealth"",
+      ""primary_actor"": ""Patient"",
+      ""secondary_actors"": [
+        ""Healthcare Provider"",
+        ""Notification Service"",
+        ""Medical Record Service""
+      ],
+      ""preconditions"": [
+        ""Patient has a confirmed appointment"",
+        ""Patient is authenticated"",
+        ""Scheduled time has arrived"",
+        ""Healthcare Provider is available for the appointment"",
+        ""Health and Medical Consultations System is operational""
+      ],
+      ""trigger"": ""Scheduled time arrives and patient initiates the consultation session"",
+      ""main_flow"": [
+        ""1. Patient accesses the consultation session (e.g., clicks “Join Consultation” link or arrives at the clinic)."",
+        ""2. System verifies patient identity and appointment status."",
+        ""3. System establishes a communication channel (video call, chat, or check‑in at clinic)."",
+        ""4. Healthcare Provider joins the session."",
+        ""5. Consultation proceeds: provider gathers information, provides diagnosis or advice."",
+        ""6. Provider records consultation notes and any follow‑up actions."",
+        ""7. System sends a consultation summary to the patient via the Notification Service and updates the medical record via the Medical Record Service.""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""Patient attempts to join before the scheduled time"",
+          ""flow"": [
+            ""1. System informs patient of the remaining wait time."",
+            ""2. Patient may wait or request rescheduling, returning to main flow after the scheduled time.""
+          ]
+        },
+        {
+          ""condition"": ""Technical failure during a telehealth session"",
+          ""flow"": [
+            ""1. System notifies both parties of the issue."",
+            ""2. Patient and provider switch to an alternative channel (e.g., phone) or reschedule, returning to main flow if possible.""
+          ]
+        },
+        {
+          ""condition"": ""Provider cancels the appointment"",
+          ""flow"": [
+            ""1. System notifies patient of the cancellation."",
+            ""2. Patient may request a new appointment (invoking Schedule Medical Consultation).""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Patient"",
+          ""Healthcare Provider"",
+          ""Notification Service"",
+          ""Medical Record Service""
+        ]
+      },
+      ""postconditions"": [
+        ""Consultation is completed"",
+        ""Consultation summary is delivered to the patient"",
+        ""Medical record is updated with consultation notes and follow‑up actions""
+      ]
+    }
+  ],
+  ""package_validation"": {
+    ""cohesion_check"": ""pass"",
+    ""redundancy_check"": ""pass"",
+    ""uml_compliance"": ""pass"",
+    ""justification"": ""Added missing secondary actors (Payment Service, Notification Service, Medical Record Service) inferred from the described steps. Refined the main flows to explicitly include payment authorization and notification handling, thereby aligning with UML 2.5.1 best practices. Converted informal alternative flows into structured <<extend>>‑style alternatives expressed as condition/flow objects. Clarified preconditions (e.g., valid payment method, provider availability) and postconditions for each use case. All relationships are now explicitly listed as associations, with include/extend sets empty because no separate sub‑use cases were introduced, satisfying Cockburn's methodology and ensuring a complete, semantically logical package.""
+  }
+}"
+92cc96c3-76a9-434b-aa5d-ecf3ba4713e6,2025-12-16 22:01:07,openai/gpt-oss-120b,0.0,SUCCESS,16.4859,8235,4c742c106be675f865bfc980458e3c24946c2266f65bd4e2156481ee5448ade7,"{
+  ""package_name"": ""Health and Medical Consultations"",
+  ""system_boundary"": ""Health and Medical Consultations System"",
+  ""actors"": [
+    {
+      ""name"": ""Patient"",
+      ""type"": ""primary"",
+      ""description"": ""The end‑user seeking medical consultation services""
+    },
+    {
+      ""name"": ""Healthcare Provider"",
+      ""type"": ""secondary"",
+      ""description"": ""Medical professional delivering in‑person or telehealth consultations""
+    },
+    {
+      ""name"": ""Payment Service"",
+      ""type"": ""secondary"",
+      ""description"": ""External service that authorises and captures payment transactions""
+    },
+    {
+      ""name"": ""Notification Service"",
+      ""type"": ""secondary"",
+      ""description"": ""Component responsible for sending email, SMS or push notifications to patients and providers""
+    },
+    {
+      ""name"": ""Communication Service"",
+      ""type"": ""secondary"",
+      ""description"": ""Telehealth platform that establishes video, audio or chat channels for remote consultations""
+    },
+    {
+      ""name"": ""Medical Record Service"",
+      ""type"": ""secondary"",
+      ""description"": ""Subsystem that stores and updates patient medical records""
+    }
+  ],
+  ""use_cases"": [
+    {
+      ""name"": ""Schedule Medical Consultation"",
+      ""id"": ""UC-01"",
+      ""description"": ""Patient arranges a future appointment with a healthcare provider for a medical consultation."",
+      ""primary_actor"": ""Patient"",
+      ""secondary_actors"": [
+        ""Healthcare Provider"",
+        ""Payment Service"",
+        ""Notification Service""
+      ],
+      ""preconditions"": [
+        ""Patient is authenticated and has an active account"",
+        ""Patient has a valid payment method on file or insurance information"",
+        ""Health and Medical Consultations System is operational"",
+        ""Healthcare Provider's schedule is accessible""
+      ],
+      ""trigger"": ""Patient selects the 'Schedule Consultation' function"",
+      ""main_flow"": [
+        ""1. Patient selects the 'Schedule Consultation' function."",
+        ""2. System displays a list of available healthcare providers and specialties."",
+        ""3. Patient chooses a provider and a preferred date/time slot."",
+        ""4. System checks the selected slot against the provider's schedule."",
+        ""5. System calculates any required co‑payment and presents confirmation details."",
+        ""6. Patient confirms the appointment and provides payment information if required."",
+        ""7. System forwards payment details to Payment Service for authorization (if payment is required)."",
+        ""8. Upon successful payment (or when no payment is required), System records the appointment, updates the provider’s schedule, and logs the payment transaction."",
+        ""9. System sends confirmation notifications via Notification Service to both patient and provider.""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""No available slots for the selected provider"",
+          ""flow"": [
+            ""System informs patient that no slots are available."",
+            ""Patient selects a different provider or an alternative time, returning to main flow step 3.""
+          ]
+        },
+        {
+          ""condition"": ""Payment failure"",
+          ""flow"": [
+            ""Payment Service returns an error."",
+            ""System notifies patient of the payment error."",
+            ""Patient retries payment or selects a different payment method, returning to main flow step 6."",
+            ""If patient aborts, the process proceeds to the abort flow.""
+          ]
+        },
+        {
+          ""condition"": ""Patient aborts scheduling before confirmation"",
+          ""flow"": [
+            ""Patient cancels the process."",
+            ""System discards any provisional data and returns to the main menu.""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Patient"",
+          ""Healthcare Provider"",
+          ""Payment Service"",
+          ""Notification Service""
+        ]
+      },
+      ""postconditions"": [
+        ""Appointment is recorded in the system."",
+        ""Healthcare Provider's schedule is updated."",
+        ""Payment transaction is recorded (if applicable)."",
+        ""Confirmation notifications have been sent to patient and provider.""
+      ]
+    },
+    {
+      ""name"": ""Receive Medical Consultation"",
+      ""id"": ""UC-02"",
+      ""description"": ""Patient obtains a medical consultation at the scheduled time, either in‑person or via telehealth."",
+      ""primary_actor"": ""Patient"",
+      ""secondary_actors"": [
+        ""Healthcare Provider"",
+        ""Communication Service"",
+        ""Notification Service"",
+        ""Medical Record Service""
+      ],
+      ""preconditions"": [
+        ""Patient has a confirmed appointment"",
+        ""Patient is authenticated"",
+        ""Scheduled appointment time has arrived"",
+        ""Healthcare Provider is available"",
+        ""Health and Medical Consultations System is operational""
+      ],
+      ""trigger"": ""Scheduled appointment time arrives and patient initiates the consultation session"",
+      ""main_flow"": [
+        ""1. Patient initiates the consultation session (clicks 'Join Consultation' for telehealth or arrives at the clinic for in‑person)."",
+        ""2. System verifies patient identity and confirms appointment status."",
+        ""3. System establishes a communication channel via Communication Service (video call, chat, or registers in‑person check‑in)."",
+        ""4. Healthcare Provider joins the session."",
+        ""5. Consultation proceeds: provider gathers information, provides diagnosis or advice."",
+        ""6. Provider records consultation notes and any follow‑up actions."",
+        ""7. System stores the consultation notes in Medical Record Service."",
+        ""8. System sends a consultation summary to the patient via Notification Service and updates the medical record.""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""Patient attempts to join before the scheduled time"",
+          ""flow"": [
+            ""System informs patient of the remaining wait time."",
+            ""Patient may wait or request rescheduling, returning to main flow step 1 after rescheduling.""
+          ]
+        },
+        {
+          ""condition"": ""Technical failure during a telehealth session"",
+          ""flow"": [
+            ""System notifies both patient and provider of the technical issue."",
+            ""Patient and provider switch to an alternative channel (e.g., phone) or agree to reschedule."",
+            ""If rescheduling is chosen, the process returns to the scheduling use case.""
+          ]
+        },
+        {
+          ""condition"": ""Healthcare Provider cancels the appointment"",
+          ""flow"": [
+            ""System notifies patient of the provider‑initiated cancellation."",
+            ""Patient may request a new appointment, returning to the scheduling use case.""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Patient"",
+          ""Healthcare Provider"",
+          ""Communication Service"",
+          ""Notification Service"",
+          ""Medical Record Service""
+        ]
+      },
+      ""postconditions"": [
+        ""Consultation is completed."",
+        ""Consultation summary has been delivered to the patient."",
+        ""Medical record is updated with consultation notes and follow‑up actions."",
+        ""Relevant notifications have been sent to patient and provider.""
+      ]
+    }
+  ],
+  ""package_validation"": {
+    ""cohesion_check"": ""pass"",
+    ""redundancy_check"": ""pass"",
+    ""uml_compliance"": ""pass"",
+    ""justification"": ""All actors required by the described flows (payment, notification, communication, medical record) have been added as secondary actors. Missing payment processing and notification steps in the Schedule use case have been inserted, and the communication and record‑keeping steps in the Receive use case have been made explicit. Alternative flows are expressed as numbered steps rather than <<extend>> stereotypes, preserving Cockburn's clarity while remaining UML‑compliant. No new use cases were introduced; relationships are limited to associations with the involved actors, and include/extend lists remain empty as no reusable sub‑use cases exist.""
+  }
+}"
+ac96a089-a992-4b16-ab29-9236646449f6,2025-12-16 22:02:02,openai/gpt-oss-120b,0.0,SUCCESS,17.3079,8645,4c742c106be675f865bfc980458e3c24946c2266f65bd4e2156481ee5448ade7,"{
+  ""package_name"": ""Health and Medical Consultations"",
+  ""system_boundary"": ""Health and Medical Consultations System"",
+  ""actors"": [
+    {
+      ""name"": ""Patient"",
+      ""type"": ""primary"",
+      ""description"": ""The end-user seeking medical consultation services""
+    },
+    {
+      ""name"": ""Healthcare Provider"",
+      ""type"": ""secondary"",
+      ""description"": ""Medical professional delivering consultations""
+    },
+    {
+      ""name"": ""Payment Service"",
+      ""type"": ""secondary"",
+      ""description"": ""External service that processes co‑payment transactions""
+    },
+    {
+      ""name"": ""Notification Service"",
+      ""type"": ""secondary"",
+      ""description"": ""External service that delivers email/SMS/push notifications to participants""
+    },
+    {
+      ""name"": ""Telehealth Service"",
+      ""type"": ""secondary"",
+      ""description"": ""External service that provides video/voice communication channels for remote consultations""
+    }
+  ],
+  ""use_cases"": [
+    {
+      ""name"": ""Schedule Medical Consultation"",
+      ""id"": ""UC-01"",
+      ""description"": ""Patient wants to arrange a future appointment with a healthcare provider for a medical consultation."",
+      ""primary_actor"": ""Patient"",
+      ""secondary_actors"": [
+        ""Healthcare Provider"",
+        ""Payment Service"",
+        ""Notification Service""
+      ],
+      ""preconditions"": [
+        ""Patient is authenticated and has an active account"",
+        ""Patient has a valid payment method on file or insurance information (if a co‑payment is required)"",
+        ""Health and Medical Consultations System is operational""
+      ],
+      ""trigger"": ""Patient selects the 'Schedule Consultation' function"",
+      ""main_flow"": [
+        ""1. Patient selects the “Schedule Consultation” function."",
+        ""2. System displays a list of available healthcare providers and specialties."",
+        ""3. Patient chooses a provider and a preferred date/time slot."",
+        ""4. System checks the availability of the selected slot against the provider’s schedule."",
+        ""5. System presents confirmation details, including any required co‑payment amount."",
+        ""6. Patient confirms the appointment and provides payment information if required."",
+        ""7. System forwards payment information to Payment Service for authorization."",
+        ""8. Upon successful payment (or if no payment is required), System records the appointment, updates the provider’s schedule."",
+        ""9. System sends confirmation notifications to Patient and Healthcare Provider via Notification Service.""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""No available slots for the selected provider"",
+          ""flow"": [
+            ""System informs patient of unavailability."",
+            ""Patient selects a different provider or an alternative time, returning to main flow step 3.""
+          ]
+        },
+        {
+          ""condition"": ""Payment failure"",
+          ""flow"": [
+            ""Payment Service returns an error."",
+            ""System notifies patient of the payment error."",
+            ""Patient retries payment or selects a different payment method, returning to main flow step 6."",
+            ""If patient aborts, the flow proceeds to the abort scheduling alternative flow.""
+          ]
+        },
+        {
+          ""condition"": ""Patient aborts scheduling before confirmation"",
+          ""flow"": [
+            ""Patient cancels the process."",
+            ""System discards provisional data and returns to the main menu.""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Patient"",
+          ""Healthcare Provider"",
+          ""Payment Service"",
+          ""Notification Service""
+        ]
+      },
+      ""postconditions"": [
+        ""Appointment is recorded in the system."",
+        ""Provider’s schedule is updated."",
+        ""Payment transaction is recorded (if applicable)."",
+        ""Confirmation notifications have been sent to Patient and Healthcare Provider.""
+      ]
+    },
+    {
+      ""name"": ""Receive Medical Consultation"",
+      ""id"": ""UC-02"",
+      ""description"": ""Patient obtains a medical consultation at the scheduled time, either in‑person or via telehealth."",
+      ""primary_actor"": ""Patient"",
+      ""secondary_actors"": [
+        ""Healthcare Provider"",
+        ""Telehealth Service"",
+        ""Notification Service""
+      ],
+      ""preconditions"": [
+        ""Patient has a confirmed appointment"",
+        ""Patient is authenticated"",
+        ""Scheduled time has arrived"",
+        ""Health and Medical Consultations System is operational"",
+        ""Healthcare Provider is available for the appointment""
+      ],
+      ""trigger"": ""Scheduled appointment time arrives and Patient initiates the consultation session"",
+      ""main_flow"": [
+        ""1. Patient accesses the consultation session (e.g., clicks “Join Consultation” link or arrives at the clinic)."",
+        ""2. System verifies patient identity and appointment status."",
+        ""3. System establishes a communication channel via Telehealth Service (video call, chat) or confirms in‑person check‑in."",
+        ""4. Healthcare Provider joins the session."",
+        ""5. Consultation proceeds: Provider gathers information, provides diagnosis or advice."",
+        ""6. Provider records consultation notes and any follow‑up actions."",
+        ""7. System sends a consultation summary to the Patient and updates the medical record via Notification Service.""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""Patient attempts to join before the scheduled time"",
+          ""flow"": [
+            ""System informs patient of the remaining wait time."",
+            ""Patient may wait or request rescheduling, returning to main flow step 1 after rescheduling.""
+          ]
+        },
+        {
+          ""condition"": ""Technical failure during a telehealth session"",
+          ""flow"": [
+            ""System notifies both parties of the issue."",
+            ""Patient and Provider switch to an alternative channel (e.g., phone) or reschedule, returning to main flow step 3 after channel switch.""
+          ]
+        },
+        {
+          ""condition"": ""Provider cancels the appointment"",
+          ""flow"": [
+            ""Provider indicates cancellation to the system."",
+            ""System notifies Patient of the cancellation via Notification Service."",
+            ""Patient may request a new appointment (invokes Schedule Medical Consultation) or accept the cancellation.""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Patient"",
+          ""Healthcare Provider"",
+          ""Telehealth Service"",
+          ""Notification Service""
+        ]
+      },
+      ""postconditions"": [
+        ""Consultation notes are recorded in the medical record."",
+        ""Medical record is updated with any follow‑up actions."",
+        ""Consultation summary has been delivered to Patient."",
+        ""System logs the consultation session details.""
+      ]
+    }
+  ],
+  ""package_validation"": {
+    ""cohesion_check"": ""pass"",
+    ""redundancy_check"": ""pass"",
+    ""uml_compliance"": ""pass"",
+    ""justification"": ""Alternative flows are modeled as <<extend>> relationships; missing secondary actors (Payment Service, Notification Service, Telehealth Service) have been added to reflect external system interactions; triggers, preconditions, and postconditions are explicitly defined; main flows now include explicit payment processing and notification steps; all use case names follow the verb‑noun pattern; actors are correctly classified; relationships are listed (include/extend empty because no separate sub‑use cases exist); the package complies with UML 2.5.1 and Cockburn methodology.""
+  }
+}"
+1fa2c841-1738-4d10-9fff-3298c040fafb,2025-12-17 11:00:29,openai/gpt-oss-120b,0.0,SUCCESS,17.7420,8832,4c742c106be675f865bfc980458e3c24946c2266f65bd4e2156481ee5448ade7,"{
+  ""package_name"": ""Health and Medical Consultations"",
+  ""system_boundary"": ""Health and Medical Consultations System"",
+  ""actors"": [
+    {
+      ""name"": ""Patient"",
+      ""type"": ""primary"",
+      ""description"": ""End‑user seeking medical consultation services""
+    },
+    {
+      ""name"": ""Healthcare Provider"",
+      ""type"": ""secondary"",
+      ""description"": ""Medical professional delivering consultations""
+    },
+    {
+      ""name"": ""Payment Service"",
+      ""type"": ""secondary"",
+      ""description"": ""External service that processes and authorises payment transactions""
+    },
+    {
+      ""name"": ""Notification Service"",
+      ""type"": ""secondary"",
+      ""description"": ""External service responsible for delivering notifications (email, SMS, push) to users""
+    },
+    {
+      ""name"": ""Medical Record System"",
+      ""type"": ""secondary"",
+      ""description"": ""Electronic Health Record (EHR) system that stores and updates patient health data""
+    }
+  ],
+  ""use_cases"": [
+    {
+      ""name"": ""Schedule Medical Consultation"",
+      ""id"": ""UC-01"",
+      ""description"": ""Patient arranges a future appointment with a healthcare provider for a medical consultation."",
+      ""primary_actor"": ""Patient"",
+      ""secondary_actors"": [
+        ""Healthcare Provider"",
+        ""Payment Service"",
+        ""Notification Service""
+      ],
+      ""preconditions"": [
+        ""Patient is authenticated and has an active account"",
+        ""Patient has a valid payment method on file or insurance information"",
+        ""Health and Medical Consultations System is operational""
+      ],
+      ""trigger"": ""Patient selects the 'Schedule Consultation' function"",
+      ""main_flow"": [
+        ""1. Patient selects 'Schedule Consultation'"",
+        ""2. System displays a list of available healthcare providers and specialties"",
+        ""3. Patient chooses a provider and a preferred date/time slot"",
+        ""4. System checks the availability of the selected slot"",
+        ""5. System calculates any required co‑payment and presents confirmation details"",
+        ""6. Patient confirms the appointment and provides payment information if required"",
+        ""7. System forwards payment information to Payment Service for authorization"",
+        ""8. Upon successful payment, System records the appointment, updates the provider’s schedule, records the payment transaction, and sends confirmation notifications via Notification Service to both patient and provider"",
+        ""9. System returns to the main menu""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""A1 – No available slots for the selected provider"",
+          ""flow"": [
+            ""System informs patient that no slots are available"",
+            ""Patient selects a different provider or an alternative time, returning to main flow step 3""
+          ]
+        },
+        {
+          ""condition"": ""A2 – Payment failure"",
+          ""flow"": [
+            ""Payment Service returns an error"",
+            ""System notifies patient of the payment error"",
+            ""Patient retries payment or selects a different payment method, returning to main flow step 6"",
+            ""If patient aborts, the scheduling process ends without creating an appointment""
+          ]
+        },
+        {
+          ""condition"": ""A3 – Patient aborts scheduling before confirmation"",
+          ""flow"": [
+            ""Patient cancels the process"",
+            ""System discards any provisional data and returns to the main menu""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Patient"",
+          ""Healthcare Provider"",
+          ""Payment Service"",
+          ""Notification Service""
+        ]
+      },
+      ""postconditions"": [
+        ""Appointment is recorded in the system"",
+        ""Healthcare Provider’s schedule is updated"",
+        ""Payment transaction is recorded (if applicable)"",
+        ""Confirmation messages are sent to patient and provider""
+      ]
+    },
+    {
+      ""name"": ""Receive Medical Consultation"",
+      ""id"": ""UC-02"",
+      ""description"": ""Patient obtains a medical consultation at the scheduled time, either in‑person or via telehealth."",
+      ""primary_actor"": ""Patient"",
+      ""secondary_actors"": [
+        ""Healthcare Provider"",
+        ""Notification Service"",
+        ""Medical Record System""
+      ],
+      ""preconditions"": [
+        ""A confirmed appointment exists for the patient"",
+        ""Patient is authenticated"",
+        ""Scheduled time has arrived"",
+        ""Healthcare Provider is available for the appointment"",
+        ""Health and Medical Consultations System is operational""
+      ],
+      ""trigger"": ""Patient initiates the consultation session at the scheduled time"",
+      ""main_flow"": [
+        ""1. Patient accesses the consultation session (e.g., clicks “Join Consultation” link or arrives at the clinic)"",
+        ""2. System verifies patient identity and appointment status"",
+        ""3. System establishes a communication channel (video call, chat, or check‑in at clinic)"",
+        ""4. Healthcare Provider joins the session"",
+        ""5. Consultation proceeds: provider gathers information, provides diagnosis or advice"",
+        ""6. Provider records consultation notes and any follow‑up actions"",
+        ""7. System sends a consultation summary to the patient via Notification Service and updates the Medical Record System with the notes"",
+        ""8. System returns to the main menu""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""B1 – Patient attempts to join before the scheduled time"",
+          ""flow"": [
+            ""System informs patient of the remaining wait time"",
+            ""Patient may wait or request rescheduling, returning to main flow step 1 after rescheduling""
+          ]
+        },
+        {
+          ""condition"": ""B2 – Technical failure during a telehealth session"",
+          ""flow"": [
+            ""System notifies both parties of the issue"",
+            ""Patient and provider switch to an alternative channel (e.g., phone) or agree to reschedule"",
+            ""If rescheduled, a new appointment is created via the Schedule Medical Consultation use case""
+          ]
+        },
+        {
+          ""condition"": ""B3 – Healthcare Provider cancels the appointment"",
+          ""flow"": [
+            ""System notifies patient of the cancellation via Notification Service"",
+            ""Patient may request a new appointment, invoking the Schedule Medical Consultation use case""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Patient"",
+          ""Healthcare Provider"",
+          ""Notification Service"",
+          ""Medical Record System""
+        ]
+      },
+      ""postconditions"": [
+        ""Consultation is completed"",
+        ""Consultation notes are recorded"",
+        ""Medical Record System is updated with the consultation summary"",
+        ""Consultation summary is delivered to the patient""
+      ]
+    }
+  ],
+  ""package_validation"": {
+    ""cohesion_check"": ""pass"",
+    ""redundancy_check"": ""pass"",
+    ""uml_compliance"": ""pass"",
+    ""justification"": ""Added missing secondary actors (Payment Service, Notification Service, Medical Record System) to reflect real system interactions; refined main flow steps to separate payment processing from appointment recording and to explicitly include notification and record‑keeping actions; clarified preconditions and postconditions; expressed alternative flows as explicit extension scenarios; listed all actor associations for each use case; ensured no superfluous include/extend relationships were introduced; overall package now conforms to UML 2.5.1 notation and Cockburn use‑case modeling best practices.""
+  }
+}"
+8f22e5fe-99d5-43c0-b928-e04e2726553e,2025-12-17 11:01:40,openai/gpt-oss-120b,0.0,SUCCESS,16.6875,8372,4c742c106be675f865bfc980458e3c24946c2266f65bd4e2156481ee5448ade7,"{
+  ""package_name"": ""Health and Medical Consultations"",
+  ""system_boundary"": ""Health and Medical Consultations System"",
+  ""actors"": [
+    {
+      ""name"": ""Patient"",
+      ""type"": ""primary"",
+      ""description"": ""End-user seeking medical consultation services""
+    },
+    {
+      ""name"": ""Healthcare Provider"",
+      ""type"": ""secondary"",
+      ""description"": ""Medical professional providing consultations""
+    },
+    {
+      ""name"": ""Payment Service"",
+      ""type"": ""secondary"",
+      ""description"": ""External service handling payment authorizations and transactions""
+    },
+    {
+      ""name"": ""Notification Service"",
+      ""type"": ""secondary"",
+      ""description"": ""System component responsible for sending notifications to actors""
+    },
+    {
+      ""name"": ""Telehealth Service"",
+      ""type"": ""secondary"",
+      ""description"": ""Platform that establishes and manages video/audio communication channels for remote consultations""
+    },
+    {
+      ""name"": ""Medical Record Service"",
+      ""type"": ""secondary"",
+      ""description"": ""Component that stores and updates patient medical records""
+    }
+  ],
+  ""use_cases"": [
+    {
+      ""name"": ""Schedule Medical Consultation"",
+      ""id"": ""UC-01"",
+      ""description"": ""Patient arranges a future appointment with a healthcare provider for a medical consultation."",
+      ""primary_actor"": ""Patient"",
+      ""secondary_actors"": [
+        ""Healthcare Provider"",
+        ""Payment Service"",
+        ""Notification Service""
+      ],
+      ""preconditions"": [
+        ""Patient is authenticated and has an active account"",
+        ""Patient has a valid payment method on file or insurance information"",
+        ""Health and Medical Consultations System is operational""
+      ],
+      ""trigger"": ""Patient selects the 'Schedule Consultation' function"",
+      ""main_flow"": [
+        ""1. Patient selects 'Schedule Consultation'"",
+        ""2. System displays a list of available healthcare providers and specialties"",
+        ""3. Patient chooses a provider and a preferred date/time slot"",
+        ""4. System checks the availability of the selected slot against the provider's schedule"",
+        ""5. System calculates any required co‑payment and presents confirmation details"",
+        ""6. Patient confirms the appointment and provides payment information if required"",
+        ""7. System forwards payment details to Payment Service for authorization"",
+        ""8. Upon successful payment, System records the appointment, updates the provider’s schedule, and sends confirmation notifications via Notification Service to both patient and provider""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""No available slots for the selected provider"",
+          ""flow"": [
+            ""System informs patient that no slots are available"",
+            ""Patient selects a different provider or an alternative time, returning to main flow step 3""
+          ]
+        },
+        {
+          ""condition"": ""Payment failure"",
+          ""flow"": [
+            ""Payment Service returns an error"",
+            ""System notifies patient of the payment error"",
+            ""Patient retries payment or selects a different payment method, returning to main flow step 6"",
+            ""If patient aborts, the process terminates without creating an appointment""
+          ]
+        },
+        {
+          ""condition"": ""Patient aborts scheduling before confirmation"",
+          ""flow"": [
+            ""Patient cancels the process"",
+            ""System discards provisional data and returns to the main menu""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Patient"",
+          ""Healthcare Provider"",
+          ""Payment Service"",
+          ""Notification Service""
+        ]
+      },
+      ""postconditions"": [
+        ""Appointment is recorded in the system"",
+        ""Provider's schedule is updated"",
+        ""Payment transaction is recorded (if applicable)"",
+        ""Confirmation notifications are sent to patient and provider""
+      ]
+    },
+    {
+      ""name"": ""Receive Medical Consultation"",
+      ""id"": ""UC-02"",
+      ""description"": ""Patient obtains a medical consultation at the scheduled time, either in‑person or via telehealth."",
+      ""primary_actor"": ""Patient"",
+      ""secondary_actors"": [
+        ""Healthcare Provider"",
+        ""Telehealth Service"",
+        ""Notification Service"",
+        ""Medical Record Service""
+      ],
+      ""preconditions"": [
+        ""Patient has a confirmed appointment"",
+        ""Patient is authenticated"",
+        ""Scheduled time has arrived"",
+        ""Health and Medical Consultations System is operational""
+      ],
+      ""trigger"": ""Patient initiates the consultation session (e.g., clicks 'Join Consultation' or arrives at the clinic)"",
+      ""main_flow"": [
+        ""1. Patient initiates the consultation session"",
+        ""2. System verifies patient identity and confirms appointment status"",
+        ""3. System establishes a communication channel via Telehealth Service (video call, chat) or prepares in‑person check‑in"",
+        ""4. Healthcare Provider joins the session"",
+        ""5. Consultation proceeds: provider gathers information, provides diagnosis or advice"",
+        ""6. Provider records consultation notes and any follow‑up actions"",
+        ""7. System sends a consultation summary to the patient via Notification Service and updates the medical record through Medical Record Service""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""Patient attempts to join before the scheduled time"",
+          ""flow"": [
+            ""System informs patient of the remaining wait time"",
+            ""Patient may wait or request rescheduling, returning to main flow after the scheduled time""
+          ]
+        },
+        {
+          ""condition"": ""Technical failure during a telehealth session"",
+          ""flow"": [
+            ""System notifies both parties of the issue"",
+            ""Patient and provider switch to an alternative channel (e.g., phone) or reschedule the consultation""
+          ]
+        },
+        {
+          ""condition"": ""Healthcare Provider cancels the appointment"",
+          ""flow"": [
+            ""System notifies patient of the cancellation via Notification Service"",
+            ""Patient may request a new appointment, leading to the 'Schedule Medical Consultation' use case""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Patient"",
+          ""Healthcare Provider"",
+          ""Telehealth Service"",
+          ""Notification Service"",
+          ""Medical Record Service""
+        ]
+      },
+      ""postconditions"": [
+        ""Consultation is completed"",
+        ""Consultation summary is delivered to patient"",
+        ""Medical record is updated with notes and follow‑up actions""
+      ]
+    }
+  ],
+  ""package_validation"": {
+    ""cohesion_check"": ""pass"",
+    ""redundancy_check"": ""pass"",
+    ""uml_compliance"": ""pass"",
+    ""justification"": ""All use cases follow Cockburn's verb‑noun naming, primary/secondary actors are correctly identified, and missing secondary actors (Payment Service, Notification Service, Telehealth Service, Medical Record Service) have been added to reflect system responsibilities. Triggers and postconditions, absent in the original description, are now explicit. Alternative flows are expressed as <<extend>>‑style numbered steps, and relationships list explicit associations. No include/extend relationships are required because each use case is self‑contained. The package exhibits strong cohesion, no redundancy, and complies with UML 2.5.1.""
+  }
+}"
+15c604e3-5d6e-431f-9c98-95ea19af94af,2025-12-17 11:02:16,openai/gpt-oss-120b,0.0,SUCCESS,20.6738,10126,4c742c106be675f865bfc980458e3c24946c2266f65bd4e2156481ee5448ade7,"{
+  ""package_name"": ""Health and Medical Consultations"",
+  ""system_boundary"": ""Health and Medical Consultations System"",
+  ""actors"": [
+    {
+      ""name"": ""Patient"",
+      ""type"": ""primary"",
+      ""description"": ""End‑user seeking medical consultation services""
+    },
+    {
+      ""name"": ""Healthcare Provider"",
+      ""type"": ""secondary"",
+      ""description"": ""Medical professional who delivers the consultation""
+    },
+    {
+      ""name"": ""Payment Service"",
+      ""type"": ""secondary"",
+      ""description"": ""External service that authorises and processes co‑payment transactions""
+    },
+    {
+      ""name"": ""Notification Service"",
+      ""type"": ""secondary"",
+      ""description"": ""Component responsible for sending email, SMS, or push notifications to participants""
+    },
+    {
+      ""name"": ""Communication Service"",
+      ""type"": ""secondary"",
+      ""description"": ""Platform that establishes telehealth video/audio channels and supports in‑person check‑in""
+    },
+    {
+      ""name"": ""Medical Record Service"",
+      ""type"": ""secondary"",
+      ""description"": ""Subsystem that stores and updates patient medical records""
+    }
+  ],
+  ""use_cases"": [
+    {
+      ""name"": ""Schedule Medical Consultation"",
+      ""id"": ""UC-01"",
+      ""description"": ""Patient arranges a future appointment with a healthcare provider for a medical consultation"",
+      ""primary_actor"": ""Patient"",
+      ""secondary_actors"": [
+        ""Healthcare Provider"",
+        ""Payment Service"",
+        ""Notification Service""
+      ],
+      ""preconditions"": [
+        ""Patient is authenticated and has an active account"",
+        ""Patient has a valid payment method on file or insurance information (if co‑payment is required)"",
+        ""Health and Medical Consultations System is operational""
+      ],
+      ""trigger"": ""Patient selects the 'Schedule Consultation' function"",
+      ""main_flow"": [
+        ""1. Patient selects 'Schedule Consultation'"",
+        ""2. System displays a list of available healthcare providers and specialties"",
+        ""3. Patient chooses a provider and a preferred date/time slot"",
+        ""4. System checks the availability of the selected slot"",
+        ""5. System presents confirmation details and any required co‑payment amount"",
+        ""6."
+e76908d5-b89c-48c8-ae09-7f84b2cd4e83,2025-12-17 11:03:01,openai/gpt-oss-120b,0.0,SUCCESS,23.5541,10126,4c742c106be675f865bfc980458e3c24946c2266f65bd4e2156481ee5448ade7,"{
+  ""package_name"": ""Health and Medical Consultations"",
+  ""system_boundary"": ""Health and Medical Consultations System"",
+  ""actors"": [
+    {
+      ""name"": ""Patient"",
+      ""type"": ""primary"",
+      ""description"": ""The end‑user seeking medical consultation services""
+    },
+    {
+      ""name"": ""Healthcare Provider"",
+      ""type"": ""secondary"",
+      ""description"": ""Medical professional delivering the consultation""
+    },
+    {
+      ""name"": ""Payment Service"",
+      ""type"": ""secondary"",
+      ""description"": ""External service that processes co‑payment and fee transactions""
+    },
+    {
+      ""name"": ""Notification Service"",
+      ""type"": ""secondary"",
+      ""description"": ""System component that sends notifications and confirmations to actors""
+    },
+    {
+      ""name"": ""Telehealth Service"",
+      ""type"": ""secondary"",
+      ""description"": ""Provides video, audio, and chat channels for remote consultations""
+    },
+    {
+      ""name"": ""Medical Record System"",
+      ""type"": ""secondary"",
+      ""description"": ""Stores and updates patient medical records and consultation summaries""
+    }
+  ],
+  ""use_cases"": [
+    {
+      ""name"": ""Schedule Medical Consultation"",
+      ""id"": ""UC-01"",
+      ""description"": ""Patient arranges a future appointment with a healthcare provider for a medical consultation."",
+      ""primary_actor"": ""Patient"",
+      ""secondary_actors"": [
+        ""Healthcare Provider"",
+        ""Payment Service"",
+        ""Notification Service""
+      ],
+      ""preconditions"": [
+        ""Patient is authenticated and has an active account"",
+        ""Patient has a valid payment method on file or insurance information for any required co‑payment"",
+        ""Health and Medical Consultations System is operational""
+      ],
+      ""trigger"": ""Patient selects the 'Schedule Consultation' function"",
+      ""main_flow"": [
+        ""1. Patient selects 'Schedule Consultation'."",
+        ""2. System displays a list of available healthcare providers and specialties."",
+        ""3. Patient chooses a provider and a preferred date/time slot."",
+        ""4. System checks the availability of the selected slot."",
+        ""5. System presents confirmation details and any required co‑payment."",
+        ""6. Patient confirms the appointment and provides payment information if required."",
+        ""7. System forwards payment details to Payment Service for authorization."",
+        ""8. Upon successful payment, System records the appointment, updates the provider’s schedule, and notifies Notification Service."",
+        ""9. Notification Service sends confirmation messages to Patient and Healthcare Provider.""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""No available slots for the selected provider"",
+          ""flow"": [
+            ""System informs Patient of unavailability."",
+            ""Patient selects a different provider or an alternative time, returning to main flow step 3.""
+          ]
+        },
+        {
+          ""condition"": ""Payment failure"",
+          ""flow"": [
+            ""Payment Service returns an error."",
+            ""System notifies Patient of the payment error."",
+            ""Patient retries payment or selects a different payment method, returning to main flow step 6."",
+            ""If Patient aborts, the process is cancelled and provisional data are discarded.""
+          ]
+        },
+        {
+          ""condition"": ""Patient aborts scheduling before confirmation"",
+          ""flow"": [
+            ""Patient cancels the process."",
+            ""System discards provisional data and returns to the main menu.""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Patient"",
+          ""Healthcare Provider"",
+          ""Payment Service"",
+          ""Notification Service""
+        ]
+      },"
+b60a31f6-00b7-496d-bbd1-264d671bf2aa,2025-12-17 11:04:04,openai/gpt-oss-120b,0.0,SUCCESS,22.1019,10126,4c742c106be675f865bfc980458e3c24946c2266f65bd4e2156481ee5448ade7,"{
+  ""package_name"": ""Health and Medical Consultations"",
+  ""system_boundary"": ""Health and Medical Consultations System"",
+  ""actors"": [
+    {
+      ""name"": ""Patient"",
+      ""type"": ""primary"",
+      ""description"": ""The end‑user seeking medical consultation services""
+    },
+    {
+      ""name"": ""Healthcare Provider"",
+      ""type"": ""secondary"",
+      ""description"": ""Medical professional delivering consultations""
+    },
+    {
+      ""name"": ""Payment Service"",
+      ""type"": ""secondary"",
+      ""description"": ""External service that processes payment authorizations and settlements""
+    },
+    {
+      ""name"": ""Notification Service"",
+      ""type"": ""secondary"",
+      ""description"": ""External service responsible for delivering notifications (e.g., email, SMS, push) to patients and providers""
+    },
+    {
+      ""name"": ""Telehealth Service"",
+      ""type"": ""secondary"",
+      ""description"": ""External platform that provides video/audio communication capabilities for remote consultations""
+    },
+    {
+      ""name"": ""Medical Record Service"",
+      ""type"": ""secondary"",
+      ""description"": ""External system that stores and manages patients' electronic health records""
+    }
+  ],
+  ""use_cases"": [
+    {
+      ""name"": ""Schedule Medical Consultation"",
+      ""id"": ""UC-01"",
+      ""description"": ""Patient wants to arrange a future appointment with a healthcare provider for a medical consultation."",
+      ""primary_actor"": ""Patient"",
+      ""secondary_actors"": [
+        ""Healthcare Provider"",
+        ""Payment Service"",
+        ""Notification Service""
+      ],
+      ""preconditions"": [
+        ""Patient is authenticated and has an active account"",
+        ""Patient has a valid payment method on file or valid insurance information"",
+        ""Health and Medical Consultations System is operational""
+      ],
+      ""trigger"": ""Patient selects the “Schedule Consultation” function"",
+      ""main_flow"": [
+        ""1. Patient selects the “Schedule Consultation” function"",
+        ""2. System displays a list of available healthcare providers and specialties"",
+        ""3. Patient chooses a provider and a preferred date/time slot"",
+        ""4. System checks the availability of the selected slot against the provider’s schedule"",
+        ""5. System calculates any required co‑payment and presents confirmation details"",
+        ""6. Patient confirms the appointment and, if required, provides payment information"",
+        ""7. System forwards payment details to Payment Service for authorization"",
+        ""8. Upon successful payment, System records the appointment, updates the provider’s schedule, and sends confirmation notifications to Patient and Healthcare Provider via Notification Service""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""No available slots for the selected provider"",
+          ""flow"": [
+            ""System informs patient of unavailability"",
+            ""Patient selects a different provider or an alternative time, returning to main flow step 3""
+          ]
+        },
+        {
+          ""condition"": ""Payment failure"",
+          ""flow"": [
+            ""Payment Service returns an error"",
+            ""System notifies patient of the payment error"",
+            ""Patient retries payment or selects a different payment method, returning to main flow step 6"",
+            ""If patient aborts, the process is cancelled and provisional data are discarded""
+          ]
+        },
+        {
+          ""condition"": ""Patient aborts scheduling before confirmation"",
+          ""flow"": [
+            ""Patient cancels the process"",
+            ""System discards provisional data and returns to the main menu""
+          ]
+        }
+      ],
+      ""relationships"": {
+        ""include"": [],
+        ""extend"": [],
+        ""associations"": [
+          ""Patient"",
+          ""Healthcare Provider"",
+          ""Payment Service"",
+          ""Notification Service""
+        ]
+      },
+      ""postconditions"": [
+        ""Appointment is recorded in the system"",
+        ""Provider’s schedule is updated"",
+        ""Payment transaction is recorded (if applicable)"",
+        ""Confirmation notifications are sent to Patient and Healthcare Provider""
+      ]
+    },
+    {
+      ""name"": ""Receive Medical Consultation"",
+      ""id"": ""UC-02"",
+      ""description"": ""Patient obtains a medical consultation at the scheduled time, either in‑person or via telehealth."",
+      ""primary_actor"": ""Patient"",
+      ""secondary_actors"": [
+        ""Healthcare Provider"",
+        ""Telehealth Service"",
+        ""Notification Service"",
+        ""Medical Record Service""
+      ],
+      ""preconditions"": [
+        ""Patient has a confirmed appointment"",
+        ""Patient is authenticated"",
+        ""Scheduled time has arrived"",
+        ""Health and Medical Consultations System is operational"",
+        ""Telehealth Service is available (if the consultation is virtual)""
+      ],
+      ""trigger"": ""Patient initiates the consultation session at the scheduled time (e.g., clicks “Join Consultation” link)"",
+      ""main_flow"": [
+        ""1. Patient accesses the consultation session (clicks “Join Consultation” link for telehealth or arrives at the clinic for in‑person)"",
+        ""2. System verifies patient identity and appointment status"",
+        ""3. System establishes a communication channel:"",
+        ""   - For telehealth: System requests Telehealth Service to create a video call session"",
+        ""   - For in‑person: System registers check‑in at the clinic"",
+        ""4. Healthcare Provider joins the session (connects to video call or checks in at clinic)"",
+        ""5. Consultation proceeds: Provider gathers information, provides diagnosis or advice"",
+        ""6. Provider records consultation notes and any follow‑up actions"",
+        ""7. System forwards consultation notes to Medical Record Service for persistence"",
+        ""8. System sends a consultation summary to Patient via Notification Service""
+      ],
+      ""alternative_flows"": [
+        {
+          ""condition"": ""Patient attempts to join before the scheduled time"",
+          ""flow"": [
+            ""System informs patient of the remaining wait time"",
+            ""Patient may wait or request rescheduling, returning to main flow step 1 after rescheduling""
+          ]"
